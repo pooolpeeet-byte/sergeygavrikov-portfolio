@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обо мне — Сергей Гавриков</title>
+<script>try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<style>
+@font-face{font-family:'PT Mono';src:url(assets/PTMono.ttf)}
+*{box-sizing:border-box}
+html{--bg:#141414;--panel:#1b1d1e;--ink:#f6f5ee;--line:#444648;--muted:#bcbbb6;--u:min(4vw,60px)}
+html[data-theme=light]{--bg:#eeeee9;--panel:#faf9f5;--ink:#141414;--line:#cccac5;--muted:#595959}
+body{margin:0;color:var(--ink);font:clamp(15px,1.15vw,19px)/1.5 'PT Mono',monospace;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) center top/var(--u) var(--u),linear-gradient(var(--line) 1px,transparent 1px) center top/var(--u) var(--u) var(--bg)}
+main{width:calc(21 * var(--u));margin:var(--u) auto;background:var(--panel);border:1px solid var(--line);transition:background .3s,color .3s}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 3%}
+article{display:grid;grid-template-columns:4fr 3fr;border-block:1px solid var(--line)}
+section,aside{padding:clamp(22px,3vw,54px)}
+aside{border-left:1px solid var(--line);align-self:stretch}
+img{width:100%;display:block;margin:auto auto 2em;max-height:46vh;object-fit:contain}
+a,button{color:inherit;text-underline-offset:.25em}
+button{background:none;border:none;font:inherit;cursor:pointer}
+header a,footer a{text-decoration:none}
+a:hover,button:hover{color:#ff6439}
+h1{font-size:clamp(32px,4.7vw,76px);line-height:1.04;letter-spacing:-.06em;font-weight:400;margin:.4em 0 .6em}
+h2{font:inherit;text-transform:uppercase;color:var(--muted);font-size:.84em;margin:0}
+p:last-child{margin-bottom:0}
+@media(max-width:800px){main{width:92vw}article{display:block}aside{border:0;border-top:1px solid var(--line)}header,footer{padding:18px;font-size:14px}}
+</style>
+<link rel="stylesheet" href="assets/grid.css"><script defer src="assets/grid.js"></script>
+<style>
+main[data-grid=about] article>aside{padding:0;display:flex;flex-direction:column;min-width:0}
+figure{margin:0}
+.shot{display:block;height:calc(12 * var(--step));touch-action:pan-y;cursor:zoom-in}
+main[data-grid=about] .shot img{width:100%;height:100%;max-height:none;object-fit:cover;margin:0}
+figcaption{display:flex;align-items:center;height:calc(2 * var(--step));min-height:42px}
+output{margin:0 auto 0 5%;font-size:.9em;color:var(--muted)}
+figcaption button{height:100%;width:calc(2 * var(--step));min-width:44px;border-left:1px solid var(--line);font-size:1.55em}
+figcaption button:hover{background:#ff6439;color:#141414}
+.journal{padding:1.3em 5%;margin:auto 0}
+.journal p{margin-top:.65em}
+article p{line-height:1.4}
+main[data-grid=about] h1{margin:.28em 0 .4em;font-size:min(4.4vw,6.6vh,70px)}
+@media(max-width:800px){main[data-grid=about] h1{font-size:clamp(36px,9vw,54px)}.shot{height:calc(13 * var(--step))}figcaption{height:calc(3 * var(--step))}}
+@media(min-width:801px) and (max-width:1019px){.shot{height:calc(6 * var(--step))}}
+@media(min-width:1020px) and (max-width:1199px){.shot{height:calc(9 * var(--step))}}
+main[data-grid=about] h1{white-space:nowrap;font-size:clamp(20px,5.9vw,66px)}
+@media(min-width:801px){main[data-grid=about] h1{font-size:min(4vw,6.6vh,66px)}}
+@media(max-width:800px){main[data-grid=about] footer{gap:4px 12px;font-size:13px}}
+</style>
+<main data-grid="about">
+<header><a href="index.html">← На главную</a></header>
+<article>
+<section>
+<h2>Обо мне</h2>
+<h1>Сергей Гавриков</h1>
+<p>Я режиссёр и оператор документального кино, в продакшене с 2018 года. Снимаю зрительское документальное кино — интервью, наблюдение, реконструкции — и соединяю его с экспериментом и нейросетями. Мои темы: культура, промышленность, технологии, наука, человек и его профессия.</p>
+<p>В документальном кино мне интересно наблюдать за человеком, пока он занят своим делом. В экспериментальном — искать, как передать его опыт через звук и образ. В <a href="digital-confession.html">«Цифровой исповеди»</a> эти подходы встретились. В кадре мы видим аватар, а за ним слышим голос человека, который рассказывает свою историю.</p>
+<p>Режиссёр сериалов для Дзена. Мой фильм «Цифровая исповедь» победил в конкурсе ФПРК. Финалист программы Документальное кино от “VK Простор”, “Beat Film” и “Stereotactic”. Веду канал «Серый док» в Telegram и Дзене: о документальном кино, фильмах и своих проектах.</p>
+</section>
+<aside>
+<figure aria-label="Фотографии Сергея Гаврикова">
+<a class="shot" href="assets/about/2.jpg" target="_blank" rel="noopener" title="Открыть фотографию целиком"><img src="assets/about/2.jpg" alt="Сергей у операторского монитора на съёмочной площадке"></a>
+<figcaption><output aria-live="polite">01 / 06</output><button aria-label="Предыдущая фотография" id="prev">←</button><button aria-label="Следующая фотография" id="next">→</button></figcaption>
+</figure>
+<div class="journal"><h2>Серый док</h2>
+<p>В <a href="https://t.me/seregadoc25">Telegram</a> и <a href="https://dzen.ru/sergreydoc">Дзене</a> пишу о документальном кино и показываю, как рождаются мои фильмы — от поиска героев до монтажа.</p></div>
+</aside>
+</article>
+<footer><a href="tel:+79858646923">8 985 864 69 23</a><a href="mailto:sg@1147.pro">sg@1147.pro ↗</a><a href="https://t.me/sg1147">Telegram ↗</a>
+<a href="https://www.instagram.com/director_serega/?hl=ru" target="_blank" rel="noopener">Instagram ↗</a>
+<a href="https://vk.com/sergegavrikov" target="_blank" rel="noopener">VK ↗</a></footer>
+</main>
+<script>
+const photos=[
+ [2,'Сергей у операторского монитора на съёмочной площадке'],
+ [4,'Съёмка интервью в выставочном зале'],
+ [8,'Сергей за камерой в цехе'],
+ ['sea','Сергей в шапке на палубе на фоне моря'],
+ [5,'Сергей с микрофоном перед аудиторией'],
+ [1,'Сергей за монитором в тёмной студии']
+];
+const shot=document.querySelector('.shot'),photo=shot.querySelector('img');
+let index=0;
+function move(direction){
+ index=(index+direction+photos.length)%photos.length;
+ const [id,alt]=photos[index];
+ shot.href=photo.src='assets/about/'+id+'.jpg';
+ photo.alt=alt;
+ photo.style.objectPosition=id===1?'75% center':'center';
+ document.querySelector('output').textContent=String(index+1).padStart(2,'0')+' / 06';
+}
+document.querySelector('#prev').onclick=()=>move(-1);
+document.querySelector('#next').onclick=()=>move(1);
+document.querySelector('figure').onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+};
+let startX;
+shot.onpointerdown=e=>{if(e.pointerType==='touch')startX=e.clientX};
+shot.onpointerup=e=>{
+ if(e.pointerType==='touch'&&Math.abs(e.clientX-startX)>40)move(e.clientX<startX?1:-1)
+};
+
+</script>
+</html>
