@@ -8,7 +8,6 @@
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'
  }
  function state(){
-  box.classList.toggle('paused',video.paused);
   const full=document.fullscreenElement===box||document.webkitFullscreenElement===box;
   if(video.paused)icon(toggle,'Воспроизвести','M6 4L20 12 6 20Z');
   else icon(toggle,'Пауза','M8 4V20M16 4V20');
@@ -30,7 +29,7 @@
   box.classList.add('show');
   timer=setTimeout(()=>box.classList.remove('show'),3200)
  }
- toggle.onclick=()=>video.paused?video.play().catch(reveal):video.pause();
+ toggle.onclick=()=>video.paused?video.play().catch(()=>{if(matchMedia('(hover:none)').matches)reveal()}):video.pause();
  volume.onclick=()=>{video.muted=!video.muted};
  range.oninput=()=>{video.currentTime=+range.value;sync()};
  expand.onclick=async()=>{
@@ -61,5 +60,4 @@
  state();sync();
  video.controls=false;
  panel.hidden=false;
- reveal()
 })();
