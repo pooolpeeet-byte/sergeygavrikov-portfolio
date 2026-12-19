@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8">
+<style>
+html{background:#f6f6f2}html[data-theme=dark]{background:#141414}
+html.preparing body{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ html.ready body{animation:sg-arrive .18s ease-out}
+ @keyframes sg-arrive{from{opacity:0}to{opacity:1}}
+}
+</style>
+<script>
+(()=>{
+ const root=document.documentElement;
+ root.classList.add('preparing');
+ function reveal(){root.classList.replace('preparing','ready')}
+ document.addEventListener('DOMContentLoaded',()=>{
+  requestAnimationFrame(()=>{void document.body.offsetWidth;requestAnimationFrame(reveal)});
+  setTimeout(reveal,350)
+ });
+})();
+</script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
 <link rel="canonical" href="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/tishina.html">
@@ -20,11 +39,12 @@
 <meta name="twitter:title" content="Тишина — Сергей Гавриков">
 <meta name="twitter:description" content="Как звучит пустая комната? Звуковой эксперимент в залах, коридорах и галереях.">
 <meta name="twitter:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/tishina.jpg"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/gallery.css"><script defer src="assets/gallery.js"></script>
 <title>Тишина — Сергей Гавриков</title>
 <script>document.documentElement.dataset.theme='dark';try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
-<link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js?v=frames2"></script>
-<link rel="stylesheet" href="assets/grid.css"><script defer src="assets/grid.js?v=8"></script>
-<link rel="stylesheet" href="assets/confession.css?v=frames2">
+<link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js?v=layout9"></script>
+<link rel="stylesheet" href="assets/grid.css"><script defer src="assets/grid.js?v=layout9"></script>
+<link rel="stylesheet" href="assets/confession.css?v=layout9">
 <style>
 .info .more.format{display:grid;grid-template-columns:var(--poster) minmax(0,1fr);padding:0;overflow:hidden}
 .format-copy{display:flex;flex-direction:column;min-width:0;padding:clamp(12px,2vh,30px) min(1.5vw,2.4vh);overflow:auto}
@@ -45,11 +65,20 @@
  .format-copy a{font-size:14px}
 }
 </style>
+<style>
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ main.expanded .info .more.format{display:flex;flex-direction:column;padding:0;min-height:0}
+ .format .claps{order:-1;width:100%;height:min(32dvh,65vw);flex:none;border-bottom:1px solid var(--line)}
+ .format .claps::after{display:none}
+ .format .format-copy{overflow:visible;padding:4vmin}
+ main.expanded .info .detail{border-top:1px solid var(--line);padding:4vmin}
+}
+</style>
 </head><body>
 <main data-grid="film" class="confession stills">
 <header><a href="index.html"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">О проекте</button></header>
 <section class="hero">
-<a class="poster" href="assets/posters/tishina.png" target="_blank" rel="noopener" aria-label="Открыть постер в полном размере"><img src="assets/posters/tishina.png" alt="Постер «Тишина»"></a>
+<div class="poster"><img src="assets/posters/tishina.png" alt="Постер «Тишина»"></div>
 <div class="intro shift-intro">
 <small>2023 · Экспериментальный фильм</small>
 <h1 class="">Тишина</h1>
@@ -59,7 +88,7 @@
 <a class="watch" href="https://vimeo.com/985611593?fl=pl&amp;fe=vl" target="_blank" rel="noopener">Смотреть на Vimeo <span>↗</span></a>
 </div>
 <div class="teaser-slot">
-<button class="reel" aria-label="Развернуть кадры фильма">
+<div class="reel" role="group" aria-label="Кадры фильма">
 <img src="assets/stills/tishina-5.webp" alt="Проход между стеллажами">
 <img src="assets/stills/tishina-6.webp" alt="Комната с длинными столами">
 <img src="assets/stills/tishina-1.webp" alt="Пустой зал с высокими окнами">
@@ -68,7 +97,7 @@
 <img src="assets/stills/tishina-4.webp" alt="Круглый свод">
 <img src="assets/stills/tishina-7.webp" alt="Лестничный пролёт сверху">
 <img src="assets/stills/tishina-8.webp" alt="Небо над двором-колодцем">
-</button></div>
+</div></div>
 
 </section>
 <section class="info"><div class="more format"><div class="format-copy"><h2>Формат</h2><p>Фильм и онлайн-выставка. Проект также участвовал в нескольких выставках вне интернета.</p>
@@ -77,5 +106,5 @@
 <div class="detail"><h2>Звук пространства</h2><p>В каждом помещении мы пытались понять, из чего складывается его звучание и как его описать. Моей задачей как оператора было показать зрителю место, которое он слышит. Мы собрали результаты на сайте, где можно переходить от одного пространства к другому.</p></div></section>
 <footer><a rel="prev" href="archstoyanie.html">← Архстояние</a><a rel="next" href="digital-confession.html">Цифровая исповедь →</a></footer>
 </main>
-<dialog aria-label="Кадры фильма"><button class="reel-close" aria-label="Закрыть просмотр">×</button></dialog>
+
 </body></html>

@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8">
+<style>
+html{background:#f6f6f2}html[data-theme=dark]{background:#141414}
+html.preparing body{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ html.ready body{animation:sg-arrive .18s ease-out}
+ @keyframes sg-arrive{from{opacity:0}to{opacity:1}}
+}
+</style>
+<script>
+(()=>{
+ const root=document.documentElement;
+ root.classList.add('preparing');
+ function reveal(){root.classList.replace('preparing','ready')}
+ document.addEventListener('DOMContentLoaded',()=>{
+  requestAnimationFrame(()=>{void document.body.offsetWidth;requestAnimationFrame(reveal)});
+  setTimeout(reveal,350)
+ });
+})();
+</script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
 <link rel="canonical" href="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/">
@@ -20,7 +39,7 @@
 <meta name="twitter:title" content="Сергей Гавриков — документальное кино">
 <meta name="twitter:description" content="Сергей Гавриков — режиссёр и оператор документального кино. Фильмы, сериалы и экспериментальные проекты.">
 <meta name="twitter:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/index.jpg">
-<script src="assets/grid.js?v=sea2"></script>
+<script src="assets/grid.js?v=layout9"></script>
 <script>
 
 let chosenTheme=null;
@@ -981,7 +1000,8 @@ function draw(t=tree,animate=true){
  mode.textContent=overview?'Крупнее':'Весь экран';
  mode.setAttribute('aria-pressed',String(overview));
  tools.lastChild.textContent=g.W<680?'↺ Сброс':'↺ Сбросить сетку';
- Object.assign(tools.style,{left:g.x+'px',right:g.x+'px',height:g.y+'px'});
+ const toolbarTop=overview&&g.compact&&g.W<680&&g.W<g.H?step:0;
+ Object.assign(tools.style,{left:g.x+'px',right:g.x+'px',top:toolbarTop+'px',height:(g.y-toolbarTop)+'px'});
  renderDividers(g);if(!sizing&&!drag)cornerHandles(g);
  let points=new Set(),lines='',grid='';
  coords.forEach(({x,y,w,h},i)=>{

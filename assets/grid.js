@@ -1,30 +1,14 @@
-// Shared by the dashboard, works, biography and film pages.
-(()=>{
- const style=document.createElement('style');
- style.textContent=`
- @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition { background:#f6f6f2 }
-  html[data-theme=dark]::view-transition { background:#141414 }
-  ::view-transition-group(root) { animation:none }
-  ::view-transition-image-pair(root) { isolation:isolate }
-  ::view-transition-old(root) { mix-blend-mode:normal; animation:sg-leave 140ms ease-in both }
-  ::view-transition-new(root) { mix-blend-mode:normal; animation:sg-enter 180ms ease-out 140ms both }
-  @keyframes sg-leave { from{opacity:1} to{opacity:0} }
-  @keyframes sg-enter { from{opacity:0} to{opacity:1} }
-  @supports not (view-transition-name: root) {
-   body { animation:sg-enter 180ms ease-out both }
-  }
- }`;
- document.head.append(style);
-})();
-
 function portfolioGrid(W,V,overview=false){
  const compact=innerWidth<1200||V<655||innerWidth/V<1.26;
  const flow=compact&&!overview;
  const single=flow&&innerWidth<680;
  const medium=flow?innerWidth>=1020&&innerWidth<1200:W/V>=.7&&W/V<1.32;
  const vertical=flow?innerWidth<1200:W/V<1.32;
+ if(overview&&compact&&W<680&&W<V){
+  const step=W/24;
+  const ny=Math.floor((V-34)/step)-2;
+  return {W,H:V,vertical:true,medium:false,nx:20,ny,step,x:2*step,y:V-(ny+1)*step,flow:false,single:false,compact}
+ }
  const wide=!compact&&!vertical;
  const nx=single?20:medium?30:vertical?20:wide?42:40;
  const ny=medium?29:vertical?48:24;

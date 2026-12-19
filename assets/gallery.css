@@ -1,0 +1,24 @@
+.reel{position:relative;display:block;overflow:hidden;user-select:none;-webkit-touch-callout:none}
+.teaser-slot>.reel{position:absolute;inset:0}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.reel img.visible{opacity:1}
+@media(prefers-reduced-motion:no-preference){.reel:not(.dragging) img{transition:opacity 1s ease-in-out}}
+.frame-arrow{
+ position:absolute;top:50%;transform:translateY(-50%);z-index:1;
+ display:grid;place-items:center;width:44px;height:44px;
+ color:#f8f8f4;background:#141414ad;border:1px solid #ffffff50;
+ opacity:0;pointer-events:none
+}
+.frame-arrow.prev{left:12px}
+.frame-arrow.next{right:12px}
+.frame-arrow::before{content:"";width:11px;height:11px;border:solid currentColor;border-width:2px 2px 0 0}
+.frame-arrow.prev::before{transform:translateX(2px) rotate(-135deg)}
+.frame-arrow.next::before{transform:translateX(-2px) rotate(45deg)}
+.reel:hover>.frame-arrow,.frame-arrow:focus-visible{
+ opacity:1;pointer-events:auto
+}
+.frame-arrow:is(:hover,:focus-visible){color:#141414;background:var(--accent,#ff6439);border-color:var(--accent,#ff6439)}
+.reel{touch-action:pan-y pinch-zoom}
+.reel img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media(hover:none),(pointer:coarse),(max-width:760px){.frame-arrow{display:none}}
+@media(prefers-reduced-motion:no-preference){.frame-arrow{transition:opacity .2s,background-color .2s,color .2s}}
