@@ -44,7 +44,16 @@
   else toggle.click()
  });
  box.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')reveal()});
- box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')box.classList.remove('show')});
+ function point(e){
+  if(e.pointerType==='mouse'&&!box.classList.contains('pointing'))box.classList.add('pointing')
+ }
+ box.addEventListener('pointerenter',point);
+ box.addEventListener('pointermove',point);
+ box.addEventListener('pointerleave',e=>{
+  if(e.pointerType==='mouse'){
+   box.classList.remove('show','pointing');
+  }
+ });
  for(const type of ['play','pause','volumechange'])video.addEventListener(type,state);
  for(const type of ['loadedmetadata','timeupdate','durationchange'])video.addEventListener(type,sync);
  for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,state);

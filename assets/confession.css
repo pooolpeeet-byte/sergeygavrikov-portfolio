@@ -28,16 +28,22 @@ main.confession[data-grid=film] .hero{
 @media(min-aspect-ratio: 1/1){
  .confession .intro{padding-inline:min(2vw,3vh)}
 }
-.transport:not([hidden]){display:flex;align-items:center;position:absolute;inset:auto 0 0;background:#141414ee;border-top:1px solid #ffffff45;gap:12px;opacity:0;pointer-events:none;transition:opacity .2s;font:13px "PT Mono",monospace}
-@media(hover:hover){.teaser:hover .transport{opacity:1;pointer-events:auto}}
-.teaser:is(.show,:has(:focus-visible)) .transport{opacity:1;pointer-events:auto}
+.transport:not([hidden]){display:flex;align-items:center;position:absolute;inset:auto 0 0;z-index:2;color:#f8f8f4;background:#141414ee;border-top:1px solid #ffffff45;gap:12px;opacity:0;pointer-events:none;transition:opacity .2s;font:13px "PT Mono",monospace}
+@media(min-width:701px){
+ .teaser .transport:not([hidden]){font-size:clamp(12px,1vw,15px);gap:12px}
+ .transport button{aspect-ratio:1}
+ .teaser .transport button{width:clamp(46px,3.6vw,60px);height:auto}
+ .teaser .transport svg{width:23px;height:23px}
+}
+@media(any-hover:hover){.teaser:hover .transport{opacity:1;pointer-events:auto}}
+.teaser:is(.show,.pointing,:has(:focus-visible)) .transport{opacity:1;pointer-events:auto}
 .transport button{height:46px;width:46px;display:grid;place-items:center;flex:none;border-left:1px solid #ffffff38}
 .transport button:first-child{border:0;border-right:1px solid #ffffff38}
 .transport button:last-child{margin-left:-12px}
 .transport button:is(:hover,:focus-visible){color:#141414;background:#ff6439}
 .transport svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
-.transport input{min-width:0;flex:1;cursor:pointer;margin:0;height:30px;appearance:none;background:linear-gradient(to right,#ff6439 var(--at,0%),#777 var(--at,0%)) center/100% 3px no-repeat}
-.transport input::-webkit-slider-thumb{appearance:none;width:9px;height:13px;background:#ff6439}
+.transport input{min-width:0;flex:1;cursor:pointer;margin:0;height:30px;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,#ff6439 var(--at,0%),#777 var(--at,0%)) center/100% 3px no-repeat}
+.transport input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:9px;height:13px;background:#ff6439}
 .transport input::-moz-range-thumb{width:9px;height:13px;background:#ff6439;border:0;border-radius:0}
 @media(max-width:700px){.transport:not([hidden]){font-size:11px;gap:7px}.transport button:last-child{margin-left:-7px}.transport button{width:40px}}
 @media(max-width:350px){.duration{display:none}}

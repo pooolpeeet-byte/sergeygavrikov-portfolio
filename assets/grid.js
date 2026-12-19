@@ -123,3 +123,31 @@ function portfolioGrid(W,V,overview=false){
  }
  new MutationObserver(layout).observe(page,{attributes:true,attributeFilter:['class']});
 })();
+
+// The studio depth masks belong only to the dark portrait.
+document.addEventListener('DOMContentLoaded',()=>{
+ const photo=document.querySelector('.content.photo');
+ if(!photo)return;
+ const sea=new Image();
+ sea.alt='Сергей Гавриков';
+ sea.className='sea';
+ sea.src='assets/portrait-light.webp';
+ const style=document.createElement('style');
+ style.textContent=`
+ html[data-theme=dark] .photo>.sea,html[data-theme=light] .photo>:not(.sea){display:none}
+ @media(prefers-reduced-motion:no-preference){
+ .photo>.sea{transition:transform .35s ease-out}
+ }`;
+ document.head.append(style);
+ photo.append(sea);
+ photo.addEventListener('pointermove',e=>{
+  if(document.documentElement.dataset.theme!=='light'||e.pointerType!=='mouse')return;
+  e.stopImmediatePropagation();
+  if(e.buttons||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=photo.getBoundingClientRect();
+  const x=(.5-(e.clientX-r.left)/r.width)*2.7;
+  const y=(.5-(e.clientY-r.top)/r.height)*1.9;
+  sea.style.transform=`translate(${x}%,${y}%) scale(1.037)`;
+ },true);
+ photo.addEventListener('pointerleave',()=>sea.style.removeProperty('transform'));
+});
