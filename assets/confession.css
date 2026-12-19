@@ -35,7 +35,8 @@ main.confession[data-grid=film] .hero{
  .film-player .transport button{width:clamp(46px,3.6vw,60px);height:auto}
  .film-player .transport svg{width:23px;height:23px}
 }
-.film-player:is(.show,.pointing,:has(:focus-visible)) .transport{opacity:1;pointer-events:auto}
+.film-player.show .transport,.film-player.pointing .transport{opacity:1;pointer-events:auto}
+ .film-player:has(:focus-visible) .transport{opacity:1;pointer-events:auto}
 .transport button{height:46px;width:46px;display:grid;place-items:center;flex:none;border-left:1px solid #ffffff38}
 .transport button:first-child{border:0;border-right:1px solid #ffffff38}
 .transport button:last-child{margin-left:-12px}

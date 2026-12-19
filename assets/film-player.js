@@ -45,9 +45,15 @@
  });
  box.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')reveal()});
  function point(e){
-  if(e.pointerType==='mouse'&&!box.classList.contains('pointing'))box.classList.add('pointing')
+  if((e.type==='mousemove'||e.pointerType==='mouse')&&!box.classList.contains('pointing'))box.classList.add('pointing')
  }
- box.addEventListener('pointerenter',point);
+ // A page can open underneath a stationary cursor.
+ if(!window.PointerEvent){
+  box.addEventListener('mousemove',point);
+  box.addEventListener('mouseleave',()=>box.classList.remove('pointing'));
+ }
+ window.addEventListener('pageshow',()=>box.classList.remove('show','pointing'));
+ window.addEventListener('blur',()=>box.classList.remove('show','pointing'));
  box.addEventListener('pointermove',point);
  box.addEventListener('pointerleave',e=>{
   if(e.pointerType==='mouse'){

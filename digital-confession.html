@@ -5,8 +5,8 @@
 <script>document.documentElement.dataset.theme='dark';try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js"></script>
 <link rel="stylesheet" href="assets/grid.css"><script defer src="assets/grid.js"></script>
-<link rel="stylesheet" href="assets/confession.css?v=5">
-<script defer src="assets/film-player.js?v=5"></script>
+<link rel="stylesheet" href="assets/confession.css?v=6">
+
 </head><body>
 <main data-grid="film" class="confession">
 <header><a href="index.html"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">О проекте</button></header>
@@ -20,7 +20,7 @@
 <a class="watch" href="https://digitalconfession.ru" target="_blank" rel="noopener">Сайт фильма <span>↗</span></a>
 </div>
 <div class="teaser-slot"><div class="film-player">
-<video controls loop autoplay muted playsinline preload="auto" poster="assets/stills/digital-confession-1.webp" aria-label="Тизер фильма «Цифровая исповедь»" src="assets/dc-teaser.mp4"><a href="assets/dc-teaser.mp4">Открыть тизер</a></video>
+<video loop autoplay muted playsinline preload="auto" poster="assets/stills/digital-confession-1.webp" aria-label="Тизер фильма «Цифровая исповедь»" src="assets/dc-teaser.mp4"><a href="assets/dc-teaser.mp4">Открыть тизер</a></video>
 <div class="transport" role="group" aria-label="Управление тизером" hidden>
 <button type="button" class="toggle" aria-label="Воспроизвести"></button>
 <output aria-live="off">0:00</output>
@@ -35,4 +35,8 @@
 <div class="detail"><h2>Как я искал героев</h2><p>Для поиска участников я сделал сайт и чат-бота с помощью ИИ. В основе фильма остались документальные истории и настоящие голоса людей. Для каждой исповеди мы создали экранный образ.</p><p>Проект получил грант Фонда поддержки регионального кинематографа.</p></div></section>
 <footer><a rel="prev" href="tishina.html">← Тишина</a><a rel="next" href="moya-smena.html">Моя смена →</a></footer>
 </main>
+<script src="assets/film-player.js?v=6"></script>
+<script>
+if (document.querySelector('.transport').hidden) document.querySelector('.film-player video').controls=true;
+</script>
 </body></html>
