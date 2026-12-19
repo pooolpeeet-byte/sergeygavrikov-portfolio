@@ -409,7 +409,10 @@ dialog{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
  dialog button{min-height:42px}
  .phone .tile>svg text[font-size="15"]{font-size:17px}
  .phone .tile>svg text[font-size="16"]{font-size:18px}
- .overview .grab,.overview .pause{display:none}
+ .overview .pause{display:none}
+ /* Временная настройка раскладки на телефоне */
+ main.overview .tile .grab{display:grid;width:32px;height:32px;top:0;right:0;z-index:5;touch-action:none;-webkit-touch-callout:none;user-select:none}
+ main.overview .tile .grab:before{transform:scale(.85);filter:none;background:radial-gradient(circle,#ff6439 1.4px,transparent 1.6px) 0 0/6px 6px}
 }
 @media(pointer:coarse){.grab{touch-action:none}.flow .grab,.flow .pause{min-height:36px;min-width:36px}}
 
@@ -1094,7 +1097,7 @@ function begin(e,id){
  function start(){
   active=true;el.getAnimations().forEach(a=>a.cancel());el.classList.add('floating');el.style.pointerEvents='none';
   el.style.setProperty('width',rect.width+'px','important');el.style.setProperty('height',rect.height+'px','important');
-  if(viewportGrid().single){
+  if(viewportGrid().single||viewportGrid().vertical){
    stable=coords.map(({x,y,w,h},j)=>j===id?null:{left:x,top:y,width:w,height:h});
    tick();return
   }
