@@ -52,7 +52,7 @@
   box.addEventListener('mousemove',point);
   box.addEventListener('mouseleave',()=>box.classList.remove('pointing'));
  }
- window.addEventListener('pageshow',()=>box.classList.remove('show','pointing'));
+ window.addEventListener('pagehide',()=>box.classList.remove('show','pointing'));
  window.addEventListener('blur',()=>box.classList.remove('show','pointing'));
  box.addEventListener('pointermove',point);
  box.addEventListener('pointerleave',e=>{
