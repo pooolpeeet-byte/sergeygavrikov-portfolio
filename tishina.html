@@ -23,15 +23,19 @@
 <title>Тишина — Сергей Гавриков</title>
 <script>document.documentElement.dataset.theme='dark';try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js"></script>
-<link rel="stylesheet" href="assets/grid.css"><script defer src="assets/grid.js"></script>
+<link rel="stylesheet" href="assets/grid.css"><script defer src="assets/grid.js?v=8"></script>
 <link rel="stylesheet" href="assets/confession.css">
 <style>
-.info .more.format{display:grid;grid-template-columns:minmax(0,1fr) 46%;padding:0;overflow:hidden}
+.info .more.format{display:grid;grid-template-columns:var(--poster) minmax(0,1fr);padding:0;overflow:hidden}
 .format-copy{display:flex;flex-direction:column;min-width:0;padding:clamp(12px,2vh,30px) min(1.5vw,2.4vh);overflow:auto}
 .format-copy a{margin-top:auto;padding-top:1em;font-size:clamp(12px,min(1.05vw,1.7vh),18px);line-height:1.35}
 .format-copy a:hover,.format-copy a:focus-visible{color:var(--accent)}
 .claps{position:relative;min-height:0;overflow:hidden}
 .claps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:980px),(max-height:660px),(max-aspect-ratio:6/5){
+ .info .more.format{grid-template-columns:54% 46%}
+ .claps::after{content:"";position:absolute;inset:0 auto 0 0;width:1px;background:var(--line)}
+}
 @media(max-width:900px),(max-aspect-ratio:1/1){
  .format-copy{padding:4vmin}
  .info .more.format{min-height:220px}
@@ -62,6 +66,8 @@
 <img src="assets/stills/tishina-2.webp" alt="Подземная галерея">
 <img src="assets/stills/tishina-3.webp" alt="Узкий коридор">
 <img src="assets/stills/tishina-4.webp" alt="Круглый свод">
+<img src="assets/stills/tishina-7.webp" alt="Лестничный пролёт сверху">
+<img src="assets/stills/tishina-8.webp" alt="Небо над двором-колодцем">
 </button></div>
 
 </section>

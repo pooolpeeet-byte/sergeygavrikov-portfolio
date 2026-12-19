@@ -91,6 +91,7 @@ function portfolioGrid(W,V,overview=false){
    }else set('shots',tracks(stack?nx:nx-cols,page.querySelectorAll('.strip button').length));
    set('rows',[head,hero,...(compact?[]:[mid-hero]),foot].map(n=>px(n*s)).join(' '));
    panels+=',.intro,.stage,.bar,.strip,.more,.detail';
+   if(!compact)panels+=',.format-copy';
    if(page.classList.contains('expanded')&&stack)panels='header,footer,.info';
   }else if(kind==='works'){
    const cols=W<=700?1:W<=980?2:3;
