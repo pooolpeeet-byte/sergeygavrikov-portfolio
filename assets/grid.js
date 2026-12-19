@@ -4,21 +4,19 @@
  style.textContent=`
  @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-group(root),
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-   animation-duration: 320ms;
-   animation-timing-function: cubic-bezier(.4,0,.2,1);
+  ::view-transition { background:#f6f6f2 }
+  html[data-theme=dark]::view-transition { background:#141414 }
+  ::view-transition-group(root) { animation:none }
+  ::view-transition-image-pair(root) { isolation:isolate }
+  ::view-transition-old(root) { mix-blend-mode:normal; animation:sg-leave 140ms ease-in both }
+  ::view-transition-new(root) { mix-blend-mode:normal; animation:sg-enter 180ms ease-out 140ms both }
+  @keyframes sg-leave { from{opacity:1} to{opacity:0} }
+  @keyframes sg-enter { from{opacity:0} to{opacity:1} }
+  @supports not (view-transition-name: root) {
+   body { animation:sg-enter 180ms ease-out both }
   }
  }`;
  document.head.append(style);
- // Keep standard link and history behaviour in browsers without cross-document transitions.
- if(!('CSSViewTransitionRule' in window)){
-  window.addEventListener('pageshow',()=>{
-   if(matchMedia('(prefers-reduced-motion: no-preference)').matches)
-    document.body.animate?.([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});
-  });
- }
 })();
 
 function portfolioGrid(W,V,overview=false){

@@ -25,6 +25,22 @@
 <link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js"></script>
 <link rel="stylesheet" href="assets/grid.css"><script defer src="assets/grid.js"></script>
 <link rel="stylesheet" href="assets/confession.css">
+<style>
+.info .more.format{display:grid;grid-template-columns:minmax(0,1fr) 46%;padding:0;overflow:hidden}
+.format-copy{display:flex;flex-direction:column;min-width:0;padding:clamp(12px,2vh,30px) min(1.5vw,2.4vh);overflow:auto}
+.format-copy a{margin-top:auto;padding-top:1em;font-size:clamp(12px,min(1.05vw,1.7vh),18px);line-height:1.35}
+.format-copy a:hover,.format-copy a:focus-visible{color:var(--accent)}
+.claps{position:relative;min-height:0;overflow:hidden}
+.claps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ .format-copy{padding:4vmin}
+ .info .more.format{min-height:220px}
+}
+@media(max-width:520px){
+ .info .more.format{grid-template-columns:58% 42%}
+ .format-copy a{font-size:14px}
+}
+</style>
 </head><body>
 <main data-grid="film" class="confession stills">
 <header><a href="index.html"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">О проекте</button></header>
@@ -36,7 +52,7 @@
 <p class="synopsis">Как звучит пустое помещение? Вместе с композитором мы целый год искали пространства разной формы и слушали, как на звук влияют размеры комнаты и материалы её стен.</p>
 
 <p>5 минут</p>
-<a class="watch" href="https://antonanru.art" target="_blank" rel="noopener">Открыть онлайн-выставку <span>↗</span></a>
+<a class="watch" href="https://vimeo.com/985611593?fl=pl&amp;fe=vl" target="_blank" rel="noopener">Смотреть на Vimeo <span>↗</span></a>
 </div>
 <div class="teaser-slot">
 <button class="reel" aria-label="Развернуть кадры фильма">
@@ -49,8 +65,10 @@
 </button></div>
 
 </section>
-<section class="info"><div class="more"><h2>Формат</h2><div class="film-title">Тишина</div><p>Фильм и онлайн-выставка. Проект также участвовал в нескольких выставках вне интернета.</p></div>
-<div class="detail"><h2>Звук пространства</h2><p>В каждом помещении мы пытались понять, из чего складывается его звучание и как его описать. Моей задачей как оператора было показать зрителю место, которое он слышит.</p><p>Мы собрали результаты на сайте, где можно переходить от одного пространства к другому.</p></div></section>
+<section class="info"><div class="more format"><div class="format-copy"><h2>Формат</h2><p>Фильм и онлайн-выставка. Проект также участвовал в нескольких выставках вне интернета.</p>
+<a href="https://antonanru.art/" target="_blank" rel="noopener">Открыть онлайн-выставку ↗</a></div>
+<div class="claps"><img src="assets/silence-claps.gif" alt="Человек хлопает в ладоши в разных помещениях"></div></div>
+<div class="detail"><h2>Звук пространства</h2><p>В каждом помещении мы пытались понять, из чего складывается его звучание и как его описать. Моей задачей как оператора было показать зрителю место, которое он слышит. Мы собрали результаты на сайте, где можно переходить от одного пространства к другому.</p></div></section>
 <footer><a rel="prev" href="archstoyanie.html">← Архстояние</a><a rel="next" href="digital-confession.html">Цифровая исповедь →</a></footer>
 </main>
 <dialog aria-label="Кадры фильма"><button class="reel-close" aria-label="Закрыть просмотр">×</button></dialog>
