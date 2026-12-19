@@ -1,4 +1,5 @@
 const trailers = {
+  'sila-kultury': 'sila-kultury-teaser.mp4',
   'digital-confession': 'dc-teaser.mp4',
   'moya-smena': 'moya-smena-teaser.mp4',
   'starye-filmy': 'starye-filmy-teaser.mp4'

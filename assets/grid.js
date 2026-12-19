@@ -4,9 +4,10 @@ function portfolioGrid(W,V,overview=false){
  const single=flow&&innerWidth<680;
  const medium=flow?innerWidth>=1020&&innerWidth<1200:W/V>=.7&&W/V<1.32;
  const vertical=flow?innerWidth<1200:W/V<1.32;
- const nx=single?20:medium?30:vertical?20:40;
+ const wide=!compact&&!vertical;
+ const nx=single?20:medium?30:vertical?20:wide?42:40;
  const ny=medium?29:vertical?48:24;
- const step=Math.max(1,flow?W/(nx+(single?1.5:2)):Math.min(W/(nx+2),(V-40)/(ny+1)));
+ const step=Math.max(1,flow?W/(nx+(single?1.5:2)):Math.min(wide?(W-24)/nx:W/(nx+2),(V-40)/(ny+1)));
  const y=flow?52:(V-ny*step+Math.max(0,40-step))/2;
  const H=flow?Math.max(V,Math.ceil(y+ny*step+step)):V;
  return {W,H,vertical,medium,nx,ny,step,x:(W-nx*step)/2,y,flow,single,compact}

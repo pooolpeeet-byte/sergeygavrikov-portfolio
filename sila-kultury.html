@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js"></script>
 <link rel="stylesheet" href="assets/grid.css"><script defer src="assets/grid.js"></script>
 <link rel="stylesheet" href="assets/confession.css">
+<script defer src="assets/teaser.js"></script>
 </head><body>
 <main data-grid="film" class="confession stills">
 <header><a href="index.html"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">Серии и описание</button></header>
@@ -19,16 +20,16 @@
 <p>6 серий по 20–30 минут</p>
 <a class="watch" href="https://okko.tv/serial/sila-kultury?utm_referrer=https%3A%2F%2Fwww.google.com%2F" target="_blank" rel="noopener">Смотреть на Okko <span>↗</span></a>
 </div>
-<div class="teaser-slot">
-<button class="reel" aria-label="Развернуть кадры фильма">
-<img src="assets/stills/sila-kultury-4.webp" alt="Фрагмент живописного полотна">
-<img src="assets/stills/sila-kultury-5.webp" alt="Герой у книжных стеллажей">
-<img src="assets/stills/sila-kultury-6.webp" alt="Интерьер читального зала">
-<img src="assets/stills/sila-kultury-1.webp" alt="Ярусы театрального зала">
-<img src="assets/stills/sila-kultury-2.webp" alt="Героиня в зрительном зале">
-<img src="assets/stills/sila-kultury-3.webp" alt="Светильники под потолком">
-</button></div>
-
+<div class="teaser-slot"><div class="teaser">
+<video controls loop autoplay muted playsinline preload="auto" poster="assets/stills/sila-kultury-1.webp" aria-label="Трейлер «Сила культуры»" src="assets/sila-kultury-teaser.mp4"><a href="assets/sila-kultury-teaser.mp4">Открыть тизер</a></video>
+<div class="transport" role="group" aria-label="Управление тизером" hidden>
+<button type="button" class="toggle" aria-label="Воспроизвести"></button>
+<output aria-live="off">0:00</output>
+<input type="range" min="0" max="1" value="0" step="0.01" aria-label="Позиция в тизере">
+<span class="duration"></span>
+<button type="button" class="volume" aria-label="Включить звук"></button>
+<button type="button" class="expand" aria-label="На весь экран"></button>
+</div></div></div>
 </section>
 <section class="info"><div class="more"><h2>Серии на Дзене</h2>
 <a class="other" href="https://dzen.ru/video/watch/681b1268d591cc05632a059b" target="_blank" rel="noopener">Музыка <span>↗</span></a>
@@ -41,5 +42,5 @@
 <div class="detail"><h2>От сценария до монтажа</h2><p>Я вёл проект от поэпизодного плана до финального монтажа. Искал темы и архивные материалы, писал сценарий и выбирал, как снять каждую историю. Среди героев сериала — Третьяковская галерея, Большой театр, Московская филармония и Российская национальная библиотека.</p><p>Премьера прошла в кинотеатре «Художественный». Проект получил серебро bema! и две бронзовые награды — Silver Mercury и Red Apple.</p></div></section>
 <footer><a rel="prev" href="moya-smena.html">← Моя смена</a><a rel="next" href="starye-filmy.html">Старые фильмы о главном →</a></footer>
 </main>
-<dialog aria-label="Кадры фильма"><button class="reel-close" aria-label="Закрыть просмотр">×</button></dialog>
+
 </body></html>
