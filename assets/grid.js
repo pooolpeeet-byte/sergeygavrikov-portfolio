@@ -32,7 +32,9 @@ function portfolioGrid(W,V,overview=false){
  const px=n=>n+'px';
  function layout(){
   const W=document.documentElement.clientWidth,V=innerHeight;
-  const {step:s,x,y,nx,ny,flow}=portfolioGrid(W,V);
+  const {step:s,x,y:origin,nx,ny,flow}=portfolioGrid(W,V);
+  const phoneFilm=kind==='film'&&W<=600&&W<=V;
+  const y=phoneFilm?origin-s:origin;
   const rows=flow?Math.max(6,Math.floor((V-y-8)/s)):ny;
   const tracks=(count,n)=>Array.from({length:n},(_,i)=>px(s*(Math.round((i+1)*count/n)-Math.round(i*count/n)))).join(' ');
   const set=(name,value)=>page.style.setProperty('--'+name,value);
@@ -66,8 +68,9 @@ function portfolioGrid(W,V,overview=false){
       set('summary',px(Math.ceil((W<350?112:100)/s)*s));
      }else if(copy.parentNode!==intro)intro.querySelector('h1').after(copy)
     }
-    const top=narrow?Math.min(14,Math.round(hero*.48)):stack?Math.min(Math.round(nx*.78),Math.round(hero*.59)):hero;
-    const poster=Math.min(Math.round(top*1060/1500),stack?Math.floor(nx*.56):Math.floor(nx*.32));
+    let top=narrow?Math.min(14,Math.round(hero*.48)):stack?Math.min(Math.round(nx*.78),Math.round(hero*.59)):hero;
+    if(phoneFilm&&narrow)top=Math.min(15,Math.round(hero*.52));
+    const poster=phoneFilm?Math.min(10,Math.round(top*2/3)):Math.min(Math.round(top*1060/1500),stack?Math.floor(nx*.56):Math.floor(nx*.32));
     if(stack)set('intro',px(top*s));
     else set('split',px((Math.max(cols,poster+Math.ceil(nx*.175))+2)*s));
     set('poster',px(poster*s));
