@@ -1,3 +1,26 @@
+// Shared by the dashboard, works, biography and film pages.
+(()=>{
+ const style=document.createElement('style');
+ style.textContent=`
+ @media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+   animation-duration: 320ms;
+   animation-timing-function: cubic-bezier(.4,0,.2,1);
+  }
+ }`;
+ document.head.append(style);
+ // Keep standard link and history behaviour in browsers without cross-document transitions.
+ if(!('CSSViewTransitionRule' in window)){
+  window.addEventListener('pageshow',()=>{
+   if(matchMedia('(prefers-reduced-motion: no-preference)').matches)
+    document.body.animate?.([{opacity:0},{opacity:1}],{duration:240,easing:'ease-out'});
+  });
+ }
+})();
+
 function portfolioGrid(W,V,overview=false){
  const compact=innerWidth<1200||V<655||innerWidth/V<1.26;
  const flow=compact&&!overview;
