@@ -5,9 +5,9 @@ function portfolioGrid(W,V,overview=false){
  const medium=flow?innerWidth>=1020&&innerWidth<1200:W/V>=.7&&W/V<1.32;
  const vertical=flow?innerWidth<1200:W/V<1.32;
  if(overview&&compact&&W<680&&W<V){
-  const step=W/24;
+  const step=W/22;
   const ny=Math.floor((V-34)/step)-2;
-  return {W,H:V,vertical:true,medium:false,nx:20,ny,step,x:2*step,y:V-(ny+1)*step,flow:false,single:false,compact}
+  return {W,H:V,vertical:true,medium:false,nx:20,ny,step,x:step,y:V-(ny+1)*step,flow:false,single:false,compact}
  }
  const wide=!compact&&!vertical;
  const nx=single?20:medium?30:vertical?20:wide?42:40;
