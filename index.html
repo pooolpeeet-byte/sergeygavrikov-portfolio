@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="Сергей Гавриков — документальное кино">
 <meta name="twitter:description" content="Сергей Гавриков — режиссёр и оператор документального кино. Фильмы, сериалы и экспериментальные проекты.">
 <meta name="twitter:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/index.jpg">
-<script src="assets/grid.js"></script>
+<script src="assets/grid.js?v=sea2"></script>
 <script>
 
 let chosenTheme=null;
@@ -637,6 +637,11 @@ main .bio .social a:is(:hover,:focus-visible){color:#ff6439;opacity:1}
 }
 .about:is(:hover,:focus-visible) h2,.stats strong:is(:hover,:focus-visible){color:#ff6439}
 .stats strong{width:max-content;max-width:100%;transition:color .14s}
+.phone .content.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(3,minmax(0,1fr));column-gap:4cqi;padding:4cqi 5cqi}
+.phone .stats h2{grid-column:1/-1;padding-bottom:2cqi}
+.phone .stats div{border-top:1px solid var(--rule);flex-direction:column;align-items:flex-start;justify-content:center;gap:.6cqi;font-size:min(3.35cqi,4.4cqb);line-height:1.15}
+.phone .stats strong{font-size:min(7cqi,8cqb);line-height:1;letter-spacing:-.05em}
+.phone .stats div:last-child{grid-column:1/-1}
 </style>
 <script>
 const main=document.querySelector('main'),sv=[...main.querySelectorAll('main>.content')],ids=[0,2,3,6,4,5,7,1],tiles=[],names=['Профиль','Серый док','Портрет','Цифровая исповедь','Обо мне','В цифрах','Работы','География'];
@@ -797,7 +802,7 @@ mode.onclick=()=>{overview=!overview;draw(tree,false);window.scrollTo(0,0)};
 function viewportGrid(){return portfolioGrid(main.clientWidth,innerHeight,overview)}
 function displayOrder(t){
  const list=leaves(t);
- if(JSON.stringify(t)===JSON.stringify(initial()))return [0,2,4,3,6,5,7,1];
+ if(JSON.stringify(t)===JSON.stringify(initial()))return [0,2,4,6,3,5,7,1];
  return list
 }
 // Размеры хранятся для каждой структуры и ориентации отдельно.
@@ -911,7 +916,7 @@ function geometry(t,g=viewportGrid()){
  if(g.single){
   let row=0;
   for(const id of displayOrder(t)){
-   const natural=id===7?14:id===6?25:Math.round(nx/proportions[id]),key='phone-'+id;
+   const natural=id===7?14:id===6?25:id===5?17:Math.round(nx/proportions[id]),key='phone-'+id;
    const n=dimensions[key]?.[0]||natural;
    g.edges.push({key,values:[n],index:0,min:Math.ceil(.7*natural)-n,max:Math.ceil(1.5*natural)-n,phone:true,horizontal:false,x:0,y:row+n,length:nx});
    boxes[id]={x:g.x,y:g.y+row*step,w:nx*step,h:n*step};

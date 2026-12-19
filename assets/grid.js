@@ -157,19 +157,30 @@ document.addEventListener('DOMContentLoaded',()=>{
  const style=document.createElement('style');
  style.textContent=`
  html[data-theme=dark] .photo>.sea,html[data-theme=light] .photo>:not(.sea){display:none}
- @media(prefers-reduced-motion:no-preference){
- .photo>.sea{transition:transform .35s ease-out}
- }`;
+ .photo>.sea{pointer-events:none;transform-origin:49% 53%;transition:transform .65s cubic-bezier(.22,.6,.35,1)}
+ .photo>.sea-person{clip-path:polygon(10% 100%,16% 91%,24% 83%,25% 77%,29% 75%,28% 68%,33% 57%,32% 42%,35% 33%,41% 28%,49% 25%,57% 28%,63% 34%,68% 43%,66% 59%,82% 61%,88% 65%,87% 72%,92% 78%,97% 90%,99% 100%)}
+ .photo>.sea-face{mask-image:radial-gradient(ellipse 17% 24% at 49% 54%,black 24%,transparent 100%)}
+ @media(prefers-reduced-motion:reduce){.photo>.sea{transition:none;transform:none!important}}
+ `;
  document.head.append(style);
- photo.append(sea);
+ const person=sea.cloneNode(),face=sea.cloneNode();
+ person.classList.add('sea-person');
+ face.classList.add('sea-face');
+ person.alt=face.alt='';
+ photo.append(sea,person,face);
+ const reset=()=>{for(const layer of [sea,person,face])layer.style.removeProperty('transform')};
  photo.addEventListener('pointermove',e=>{
-  if(document.documentElement.dataset.theme!=='light'||e.pointerType!=='mouse')return;
+  if(document.documentElement.dataset.theme!=='light')return;
   e.stopImmediatePropagation();
-  if(e.buttons||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(e.pointerType!=='mouse'||e.buttons||matchMedia('(prefers-reduced-motion: reduce)').matches)return reset();
   const r=photo.getBoundingClientRect();
-  const x=(.5-(e.clientX-r.left)/r.width)*2.7;
-  const y=(.5-(e.clientY-r.top)/r.height)*1.9;
-  sea.style.transform=`translate(${x}%,${y}%) scale(1.037)`;
+  const x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;
+  const tilt=`perspective(1100px) rotateY(${x*.85}deg) rotateX(${-y*.6}deg) scale(1.022)`;
+  sea.style.transform=`translate(${-x*.38}%,${-y*.25}%) ${tilt}`;
+  person.style.transform=`translate(${x*.21}%,${y*.14}%) ${tilt}`;
+  face.style.transform=`translate(${x*.49}%,${y*.33}%) ${tilt}`;
  },true);
- photo.addEventListener('pointerleave',()=>sea.style.removeProperty('transform'));
+ photo.addEventListener('pointerleave',reset);
+ photo.addEventListener('pointercancel',reset);
+ window.addEventListener('blur',reset);
 });

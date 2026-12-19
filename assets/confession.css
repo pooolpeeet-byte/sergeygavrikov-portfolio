@@ -110,5 +110,7 @@ dialog .reel-close{position:absolute;right:12px;top:12px;z-index:1;background:#1
  opacity:1;pointer-events:auto
 }
 .frame-arrow:is(:hover,:focus-visible){color:#141414;background:var(--accent);border-color:var(--accent)}
-@media(hover:none){.frame-arrow{opacity:1;pointer-events:auto}}
+.reel{touch-action:pan-y pinch-zoom}
+.reel img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media(hover:none),(pointer:coarse),(max-width:760px){.frame-arrow{display:none}}
 @media(prefers-reduced-motion:no-preference){.frame-arrow{transition:opacity .2s,background-color .2s,color .2s}}

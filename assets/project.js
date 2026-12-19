@@ -47,7 +47,29 @@ if(reel){
  schedule();
  document.addEventListener('visibilitychange',schedule);
  extra.addEventListener('click',schedule);
- reel.onclick=()=>{
+ let touch=null,swiped=false;
+ reel.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary){touch=null;schedule();return}
+  swiped=false;
+  if(e.pointerType!=='touch')return;
+  clearTimeout(timer);
+  touch={id:e.pointerId,x:e.clientX,y:e.clientY};
+  reel.setPointerCapture(e.pointerId)
+ });
+ reel.addEventListener('pointercancel',()=>{
+  touch=null;
+  schedule()
+ });
+ reel.addEventListener('pointerup',e=>{
+  if(!touch||touch.id!==e.pointerId)return;
+  const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
+  touch=null;
+  swiped=Math.abs(dx)>=32&&Math.abs(dx)>Math.abs(dy)*1.3;
+  if(swiped)step(dx<0?1:-1);
+  else schedule()
+ });
+ reel.onclick=e=>{
+  if(swiped&&e.detail){swiped=false;return}
   if(dialog.open)return dialog.close();
   dialog.append(reel,...arrows);
   dialog.showModal();
