@@ -566,7 +566,8 @@ main{--unvisited:#c8cac5}
 
 .bio .identity p{font-size:1.13em;margin-top:1.05em;max-width:23ch}
 .channel nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:.48em;font-size:.92em}
-.channel nav a:hover{color:#ff7145}
+.channel nav button[role=link]{appearance:none;background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none;cursor:pointer}
+.channel nav :is(a,button[role=link]){font:inherit;color:inherit;text-decoration:none;letter-spacing:inherit}
 .channel:hover strong{text-decoration:none}
 .channel strong{font-size:min(14cqi,26cqb)}
 main .tile .grab,main .tile .grab:is(:hover,:focus){background:transparent}
@@ -620,7 +621,7 @@ main .channel strong{font-size:min(12cqi,22cqb);white-space:nowrap}
 .sound{opacity:0}
 main .tile:has(.channel):is(:hover,:focus-within) .channel{background-color:#ff6439;color:#141414}
 main .bio a.contact:is(:hover,:focus-visible){background-color:#ff6439;color:#141414;opacity:1}
-main .channel nav a:is(:hover,:focus-visible){color:inherit;text-decoration:underline;text-underline-offset:.18em;opacity:1}
+main .channel nav :is(a,button[role=link]):is(:hover,:focus-visible){color:inherit;text-decoration:underline;text-underline-offset:.18em;opacity:1}
 main .channel:is(:hover,:focus-within) nav{border-color:#14141480}
 @media(prefers-reduced-motion:no-preference){
  .channel,.bio a.contact{transition:background-color .24s,color .24s}
