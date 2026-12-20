@@ -82,17 +82,19 @@ figcaption button:hover{background:#ff6439;color:#141414}
 .journal nav button{padding:0}
 .pdf-link span{font-size:.85em;color:var(--muted)}
 @media(min-width:1200px) and (min-height:655px) and (min-aspect-ratio:126/100){
- main[data-grid=about] article section p{margin:.75em 0;line-height:1.32}
+ main[data-grid=about] article section p{margin:1em 0;line-height:1.46}
  main[data-grid=about] article section p:last-child{margin-bottom:0}
  .shot{height:calc(10 * var(--step))}
 }
-article p{line-height:1.4}
-main[data-grid=about] h1{margin:.28em 0 .4em;font-size:min(4.4vw,6.6vh,70px)}
-@media(max-width:800px){main[data-grid=about] h1{font-size:clamp(36px,9vw,54px)}.shot{height:calc(13 * var(--step))}figcaption{height:calc(3 * var(--step))}}
+article p{font-size:calc(1em - 1px);line-height:1.5}
+main[data-grid=about] h1{white-space:nowrap;margin:.35em 0 .58em;font-size:clamp(18px,5.2vw,56px)}
+@media(max-width:800px){.shot{height:calc(13 * var(--step))}figcaption{height:calc(3 * var(--step))}}
 @media(min-width:801px) and (max-width:1019px){.shot{height:calc(6 * var(--step))}}
 @media(min-width:1020px) and (max-width:1199px){.shot{height:calc(9 * var(--step))}}
-main[data-grid=about] h1{white-space:nowrap;font-size:clamp(20px,5.9vw,66px)}
-@media(min-width:801px){main[data-grid=about] h1{font-size:min(4vw,6.6vh,66px)}}
+@media(min-width:801px){
+ main[data-grid=about] article{grid-template-columns:calc(var(--split) + var(--step)) minmax(0,1fr)}
+ main[data-grid=about] h1{font-size:min(3.35vw,5.5vh,56px)}
+}
 @media(max-width:800px){main[data-grid=about] footer{gap:4px 12px;font-size:13px}}
 </style>
 <main data-grid="about">
