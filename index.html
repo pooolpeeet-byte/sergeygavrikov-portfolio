@@ -184,11 +184,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="content works">
  <h2><a href="works.html">Работы ↗</a> <span>[06]</span></h2>
  <a href="digital-confession.html"><img src="assets/covers/confession.webp" alt=""><span>Цифровая исповедь<small>2026 / 22 мин</small></span><span>→</span></a>
- <a href="moya-smena.html"><img src="assets/covers/smena.webp" alt=""><span>Моя смена<small>2026 / 6 серий</small></span><span>→</span></a>
- <a href="sila-kultury.html"><span class="frame culture"><img src="assets/covers/culture.webp" alt=""></span><span>Сила культуры<small>2025 / 6 серий</small></span><span>→</span></a>
+ <a href="moya-smena.html"><img src="assets/covers/smena-home.jpg" alt=""><span>Моя смена<small>2026 / 6 серий</small></span><span>→</span></a>
+ <a href="sila-kultury.html"><span class="frame culture"><img src="assets/covers/culture-home.jpg" alt=""></span><span>Сила культуры<small>2025 / 6 серий</small></span><span>→</span></a>
  <a href="starye-filmy.html"><img src="assets/covers/starye-filmy.png" alt=""><span>Старые фильмы о главном<small>2026 / 7 серий</small></span><span>→</span></a>
- <a href="archstoyanie.html"><span class="frame arch"><img src="assets/covers/arch.webp" alt=""></span><span>Архстояние<small>2023 / 3 фильма</small></span><span>→</span></a>
- <a href="tishina.html"><img src="assets/covers/silence.webp" alt=""><span>Тишина<small>2023 / 5 мин</small></span><span>→</span></a>
+ <a href="archstoyanie.html"><span class="frame arch"><img src="assets/covers/arch-home.jpg" alt=""></span><span>Архстояние<small>2023 / 3 фильма</small></span><span>→</span></a>
+ <a href="tishina.html"><img src="assets/covers/silence-home.jpg" alt=""><span>Тишина<small>2023 / 5 мин</small></span><span>→</span></a>
  
 </section>
 <!-- Обо мне -->
@@ -641,7 +641,8 @@ main .channel:is(:hover,:focus-within) nav{border-color:#14141480}
 .works a span{text-wrap:pretty}
 .works .frame{aspect-ratio:16/9;overflow:hidden}
 .content.works .frame img{display:block;height:100%;object-fit:cover;transform:scale(1.02)}
-.content.works .arch img{transform:none}
+.content.works :is(.arch,.culture) img{transform:none}
+.content.works img[src$="starye-filmy.png"]{filter:saturate(.5)}
 .bio{isolation:isolate}
 .bio canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.38}
 [data-theme=light] .bio canvas{opacity:.36}
