@@ -1,4 +1,4 @@
-// Preserve episode names and offer the address if a link is hidden in the browser.
+// Keep direct navigation available when the original link is hidden.
 (()=>{
  const links=[...document.querySelectorAll('a[href^="https://dzen.ru/"]')];
  if(!links.length)return;
@@ -6,20 +6,12 @@
   const button=document.createElement('button');
   button.type='button';
   button.className=link.className;
-  const title=link.textContent.replace('↗','').trim();
-  button.append(title);
-  const icon=document.createElement('span');
-  icon.textContent=' ⧉';
-  button.append(icon);
-  button.title='Скопировать ссылку на Дзен';
-  button.setAttribute('aria-label',title+' — скопировать ссылку на Дзен');
+  button.setAttribute('role','link');
+  button.append(...Array.from(link.childNodes,node=>node.cloneNode(true)));
   const url=link.href;
-  button.onclick=async()=>{
-   try{
-    await navigator.clipboard.writeText(url);
-    icon.textContent=' ✓';
-    setTimeout(()=>icon.textContent=' ⧉',1800)
-   }catch{window.prompt('Скопируйте ссылку на Дзен',url)}
+  button.onclick=()=>{
+   if(link.target==='_blank')window.open(url,'_blank','noopener');
+   else window.location.assign(url)
   };
   return {link,button}
  });
