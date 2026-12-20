@@ -183,10 +183,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <!-- Работы -->
 <section class="content works">
  <h2><a href="works.html">Работы ↗</a> <span>[06]</span></h2>
- <a href="digital-confession.html"><img src="assets/covers/confession.webp" alt=""><span>Цифровая исповедь<small>2026 / 22 мин</small></span><span>→</span></a>
+ <a href="digital-confession.html"><span class="frame confession-title"><img src="assets/covers/confession.webp" alt=""></span><span>Цифровая исповедь<small>2026 / 22 мин</small></span><span>→</span></a>
  <a href="moya-smena.html"><img src="assets/covers/smena-home.jpg" alt=""><span>Моя смена<small>2026 / 6 серий</small></span><span>→</span></a>
  <a href="sila-kultury.html"><span class="frame culture"><img src="assets/covers/culture-home.jpg" alt=""></span><span>Сила культуры<small>2025 / 6 серий</small></span><span>→</span></a>
- <a href="starye-filmy.html"><img src="assets/covers/starye-filmy.png" alt=""><span>Старые фильмы о главном<small>2026 / 7 серий</small></span><span>→</span></a>
+ <a href="starye-filmy.html"><span class="frame mountains"><img src="assets/covers/films-mountains.jpg" alt=""></span><span>Старые фильмы о главном<small>2026 / 7 серий</small></span><span>→</span></a>
  <a href="archstoyanie.html"><span class="frame arch"><img src="assets/covers/arch-home.jpg?v=2" alt=""></span><span>Архстояние<small>2023 / 3 фильма</small></span><span>→</span></a>
  <a href="tishina.html"><span class="frame silence"><img src="assets/covers/silence-home.jpg?v=2" alt=""><svg aria-hidden="true" viewBox="104 98 112 64"><image href="assets/posters/tishina.png" width="320" height="480"/></svg></span><span>Тишина<small>2023 / 5 мин</small></span><span>→</span></a>
  
@@ -643,8 +643,9 @@ main .channel:is(:hover,:focus-within) nav{border-color:#14141480}
 .content.works .frame img{display:block;height:100%;object-fit:cover;transform:scale(1.02)}
 .content.works :is(.arch,.culture,.silence) img{transform:none}
 .works .silence{position:relative;isolation:isolate}
-.works .silence svg{position:absolute;inset:0;margin:auto;width:61%!important;height:auto;aspect-ratio:112/64;overflow:hidden;filter:grayscale(1) contrast(4);mix-blend-mode:screen;pointer-events:none}
-.content.works img[src$="starye-filmy.png"]{filter:saturate(.5)}
+.works .silence svg{position:absolute;inset:0;margin:auto;width:47%!important;height:auto;aspect-ratio:112/64;overflow:hidden;filter:grayscale(1) contrast(4);mix-blend-mode:screen;pointer-events:none}
+.content.works .mountains img{transform:scale(1.63);filter:saturate(.5)}
+.content.works .confession-title img{transform:scale(1.85)}
 .bio{isolation:isolate}
 .bio canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.38}
 [data-theme=light] .bio canvas{opacity:.36}
