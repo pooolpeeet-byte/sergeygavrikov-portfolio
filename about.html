@@ -77,6 +77,15 @@ figcaption button{height:100%;width:calc(2 * var(--step));min-width:44px;border-
 figcaption button:hover{background:#ff6439;color:#141414}
 .journal{padding:1.3em 5%;margin:auto 0}
 .journal p{margin-top:.65em}
+.journal nav,.pdf-link{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5em 1em;border-top:1px solid var(--line);padding-top:.8em}
+.journal nav a,.pdf-link{text-decoration:none}
+.journal nav button{padding:0}
+.pdf-link span{font-size:.85em;color:var(--muted)}
+@media(min-width:1200px) and (min-height:655px) and (min-aspect-ratio:126/100){
+ main[data-grid=about] article section p{margin:.75em 0;line-height:1.32}
+ main[data-grid=about] article section p:last-child{margin-bottom:0}
+ .shot{height:calc(10 * var(--step))}
+}
 article p{line-height:1.4}
 main[data-grid=about] h1{margin:.28em 0 .4em;font-size:min(4.4vw,6.6vh,70px)}
 @media(max-width:800px){main[data-grid=about] h1{font-size:clamp(36px,9vw,54px)}.shot{height:calc(13 * var(--step))}figcaption{height:calc(3 * var(--step))}}
@@ -94,7 +103,9 @@ main[data-grid=about] h1{white-space:nowrap;font-size:clamp(20px,5.9vw,66px)}
 <h1>Сергей Гавриков</h1>
 <p>Я режиссёр и оператор документального кино, в продакшене с 2018 года. Снимаю зрительское документальное кино — интервью, наблюдение, реконструкции — и соединяю его с экспериментом и нейросетями. Мои темы: культура, промышленность, технологии, наука, человек и его профессия.</p>
 <p>В документальном кино мне интересно наблюдать за человеком, пока он занят своим делом. В экспериментальном — искать, как передать его опыт через звук и образ. В <a href="digital-confession.html">«Цифровой исповеди»</a> эти подходы встретились. В кадре мы видим аватар, а за ним слышим голос человека, который рассказывает свою историю.</p>
+<p>Режиссёр и оператор документального сериала <a href="sila-kultury.html">«Сила культуры»</a>. Проект включён в фонд культурного наследия, получил серебро BEMA! (2026), бронзу Silver Mercury (2026) и Red Apple (2025), а также вошёл в шорт-листы BEMA! (2026) и Proba Awards (2025).</p>
 <p>Режиссёр сериалов для Дзена. Мой фильм «Цифровая исповедь» победил в конкурсе ФПРК. Финалист программы Документальное кино от “VK Простор”, “Beat Film” и “Stereotactic”. Веду канал «Серый док» в Telegram и Дзене: о документальном кино, фильмах и своих проектах.</p>
+<p><a class="pdf-link" href="assets/SG_PORTFOLIO.pdf" download="SG_PORTFOLIO.pdf">Скачать портфолио ↓ <span>PDF · 6,8 МБ</span></a></p>
 </section>
 <aside>
 <figure aria-label="Фотографии Сергея Гаврикова">
@@ -102,7 +113,8 @@ main[data-grid=about] h1{white-space:nowrap;font-size:clamp(20px,5.9vw,66px)}
 <figcaption><output>01 / 06</output></figcaption>
 </figure>
 <div class="journal"><h2>Серый док</h2>
-<p>В <a href="https://t.me/seregadoc25">Telegram</a> и <a href="https://dzen.ru/sergreydoc">Дзене</a> пишу о документальном кино и показываю, как рождаются мои фильмы — от поиска героев до монтажа.</p></div>
+<p>Мой дневник обучения документальному кино. Здесь я фиксирую важные для себя открытия и наблюдения, разбираю фильмы и рассказываю о собственных проектах.</p>
+<nav aria-label="Серый док"><a href="https://t.me/seregadoc25" target="_blank" rel="noopener">Telegram ↗</a><a href="https://dzen.ru/sergreydoc" target="_blank" rel="noopener">Дзен ↗</a></nav></div>
 </aside>
 </article>
 <footer><a href="tel:+79858646923">8 985 864 69 23</a><a href="mailto:sg@1147.pro">sg@1147.pro ↗</a><a href="https://t.me/sg1147">Telegram ↗</a>
