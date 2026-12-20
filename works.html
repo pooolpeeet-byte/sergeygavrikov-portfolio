@@ -80,19 +80,43 @@ main[data-grid=works] figure>img{display:block;width:100%;height:100%;object-fit
 </style>
 <style>
 main[data-grid=works] figure{position:relative}
-main[data-grid=works] figure img[src$="confession-color.jpg"]{object-position:center bottom;scale:1}
+/* Keep the artwork intact. Extend only the outer texture into the spare space. */
+figure.full-art{container-type:size;isolation:isolate}
+figure.paper-art{--art:url("assets/covers/confession-color.jpg");--ratio:1.414427;background:#faf7ef}
+figure.window-art{--art:url("assets/covers/films-windows.webp");--ratio:1.776833;background:#100e0f}
+main[data-grid=works] figure.full-art>img:first-child{position:relative;object-fit:contain;scale:1}
+figure.full-art::before,figure.full-art::after{
+ content:"";position:absolute;z-index:-1;inset:0 auto 0 0;
+ width:max(0px,calc((100cqw - 100cqh * var(--ratio))/2 + 1px));
+ background:var(--art) left center / 6000% 100% no-repeat;
+ filter:blur(2px);transform:scale(1.04);pointer-events:none
+}
+figure.full-art::after{left:auto;right:0;background-position:right center}
+@container (aspect-ratio < 1672/941){
+ figure.window-art::before,figure.window-art::after{
+  inset:0 0 auto;width:100%;height:calc((100cqh - 100cqw / var(--ratio))/2 + 1px);
+  background-size:100% 6000%;background-position:center top
+ }
+ figure.window-art::after{top:auto;bottom:0;background-position:center bottom}
+}
+@container (aspect-ratio < 2000/1414){
+ figure.paper-art::before,figure.paper-art::after{
+  inset:0 0 auto;width:100%;height:calc((100cqh - 100cqw / var(--ratio))/2 + 1px);
+  background-size:100% 6000%;background-position:center top
+ }
+ figure.paper-art::after{top:auto;bottom:0;background-position:center bottom}
+}
 main[data-grid=works] figure img[src$="silence.webp"]{object-position:center top;scale:1}
-main[data-grid=works] figure img[src$="films-windows.webp"]{object-position:center 47%;scale:1}
 main[data-grid=works] figure .preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;scale:1}
 </style>
 <script defer src="assets/previews.js"></script>
 <main data-grid="works">
 <header><a href="index.html">← На главную</a><h1>Работы</h1></header>
 <section aria-label="Фильмы и сериалы">
-<a href="digital-confession.html"><figure><img src="assets/covers/confession-color.jpg" alt=""></figure><span class="name">Цифровая исповедь<span aria-hidden="true">↗</span></span><span class="summary">Одиннадцать человек рассказывают о страхах и победах. На экране вместо них — аватары.</span><small>2026 / 22 мин</small></a>
+<a href="digital-confession.html"><figure class="full-art paper-art"><img src="assets/covers/confession-color.jpg" alt=""></figure><span class="name">Цифровая исповедь<span aria-hidden="true">↗</span></span><span class="summary">Одиннадцать человек рассказывают о страхах и победах. На экране вместо них — аватары.</span><small>2026 / 22 мин</small></a>
 <a href="moya-smena.html"><figure><img src="assets/covers/smena.webp" alt=""></figure><span class="name">Моя смена<span aria-hidden="true">↗</span></span><span class="summary">Шесть женщин рассказывают, как решились сменить профессию и чему научились на новой работе.</span><small>2026 / 6 серий</small></a>
 <a href="sila-kultury.html"><figure><img src="assets/covers/culture.webp" alt=""></figure><span class="name">Сила культуры<span aria-hidden="true">↗</span></span><span class="summary">Как театры, музеи и библиотеки продолжали работать в годы Великой Отечественной войны.</span><small>2025 / 6 серий</small></a>
-<a href="starye-filmy.html"><figure><img src="assets/covers/films-windows.webp" alt=""></figure><span class="name">Старые фильмы о главном<span aria-hidden="true">↗</span></span><span class="summary">Что советское кино разных десятилетий рассказывает о дружбе, семье и взрослении.</span><small>2026 / 7 серий</small></a>
+<a href="starye-filmy.html"><figure class="full-art window-art"><img src="assets/covers/films-windows.webp" alt=""></figure><span class="name">Старые фильмы о главном<span aria-hidden="true">↗</span></span><span class="summary">Что советское кино разных десятилетий рассказывает о дружбе, семье и взрослении.</span><small>2026 / 7 серий</small></a>
 <a href="archstoyanie.html"><figure><img src="assets/covers/arch.webp" alt=""></figure><span class="name">Архстояние<span aria-hidden="true">↗</span></span><span class="summary">Три фильма об архитекторах и их работах для фестиваля «Архстояние».</span><small>2023 / 3 фильма</small></a>
 <a href="tishina.html"><figure><img src="assets/covers/silence.webp" alt=""></figure><span class="name">Тишина<span aria-hidden="true">↗</span></span><span class="summary">Как звучит пустая комната? Звуковой эксперимент в залах, коридорах и галереях.</span><small>2023 / 5 мин</small></a>
 </section>
