@@ -17,6 +17,12 @@
    f.classList.toggle('visible',i===index);
    f.setAttribute('aria-hidden',i!==index)
   });
+  for(const f of [at(1),at(-1)]){
+   if(!f.dataset.src)continue;
+   f.fetchPriority='low';
+   f.src=f.dataset.src;
+   delete f.dataset.src
+  }
   if(output)output.textContent=[index+1,count].map(n=>String(n).padStart(2,'0')).join(' / ')
  }
  function change(delta){
@@ -51,7 +57,7 @@
   const {dx,width,moving}=drag;
   drag=null;
   if(!moving)return schedule();
-  const delta=!cancel&&Math.abs(dx)>Math.min(width*.2,64)?-Math.sign(dx):0;
+  const delta=!cancel&&at(dx<0?1:-1).naturalWidth&&Math.abs(dx)>Math.min(width*.2,64)?-Math.sign(dx):0;
   settling=true;
   const animations=[-1,0,1].map(n=>at(n).animate([
    {transform:'translateX('+(n*width+dx)+'px)'},
