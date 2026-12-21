@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="ru">
 <meta charset="utf-8">
+<script>
+if(location.protocol==='https:' && location.hostname==='sergeygavrikov.pro' && /(?:\.html|^\/index)$/.test(location.pathname)){
+ history.replaceState(history.state,'',location.pathname.replace(/\.html$/,'').replace(/^\/index$/,'/')+location.search+location.hash)
+}
+</script>
 <style>
 html{background:#f6f6f2}html[data-theme=dark]{background:#141414}
 html.preparing body{visibility:hidden}
@@ -22,23 +27,24 @@ html.preparing body{visibility:hidden}
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
-<link rel="canonical" href="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/">
-<meta name="description" content="Сергей Гавриков — режиссёр и оператор документального кино. Фильмы, сериалы и экспериментальные проекты.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://sergeygavrikov.pro/#website", "url": "https://sergeygavrikov.pro/", "name": "Сергей Гавриков", "alternateName": "Sergey Gavrikov", "inLanguage": "ru", "author": {"@id": "https://sergeygavrikov.pro/#person"}}, {"@type": "Person", "@id": "https://sergeygavrikov.pro/#person", "name": "Сергей Гавриков", "alternateName": ["Sergey Gavrikov", "sergeygavrikov"], "jobTitle": "Режиссёр и оператор документального кино", "url": "https://sergeygavrikov.pro/about", "image": "https://sergeygavrikov.pro/assets/portrait.jpg", "sameAs": ["https://www.instagram.com/director_serega/", "https://vk.com/sergegavrikov"]}, {"@type": "WebPage", "@id": "https://sergeygavrikov.pro/#page", "url": "https://sergeygavrikov.pro/", "name": "Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино", "description": "Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино. Фильмы, сериалы, экспериментальные проекты и контакты для связи.", "inLanguage": "ru", "isPartOf": {"@id": "https://sergeygavrikov.pro/#website"}, "author": {"@id": "https://sergeygavrikov.pro/#person"}, "image": "https://sergeygavrikov.pro/assets/social/index.jpg", "mainEntity": {"@id": "https://sergeygavrikov.pro/#person"}}]}</script>
+<link rel="canonical" href="https://sergeygavrikov.pro/">
+<meta name="description" content="Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино. Фильмы, сериалы, экспериментальные проекты и контакты для связи.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Сергей Гавриков">
 <meta property="og:title" content="Сергей Гавриков — документальное кино">
-<meta property="og:description" content="Сергей Гавриков — режиссёр и оператор документального кино. Фильмы, сериалы и экспериментальные проекты.">
-<meta property="og:url" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/">
-<meta property="og:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/index.jpg">
+<meta property="og:description" content="Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино. Фильмы, сериалы, экспериментальные проекты и контакты для связи.">
+<meta property="og:url" content="https://sergeygavrikov.pro/">
+<meta property="og:image" content="https://sergeygavrikov.pro/assets/social/index.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Сергей Гавриков — документальное кино">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Сергей Гавриков — документальное кино">
-<meta name="twitter:description" content="Сергей Гавриков — режиссёр и оператор документального кино. Фильмы, сериалы и экспериментальные проекты.">
-<meta name="twitter:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/index.jpg">
+<meta name="twitter:description" content="Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино. Фильмы, сериалы, экспериментальные проекты и контакты для связи.">
+<meta name="twitter:image" content="https://sergeygavrikov.pro/assets/social/index.jpg">
 <script defer src="assets/episode-links.js?v=2"></script>
 <script src="assets/grid.js?v=fast1"></script>
 <script>
@@ -59,7 +65,7 @@ applyTheme();
 
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сергей Гавриков — документальное кино</title>
+<title>Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино</title>
 <!--﻿Copyright (c) 2011, ParaType Ltd. (http://www.paratype.com/public),
 with Reserved Font Names "PT Sans", "PT Serif", "PT Mono" and "ParaType".
 
@@ -176,31 +182,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <!-- Фото -->
 <div class="content photo"><img src="assets/portrait.jpg" alt="Сергей Гавриков"></div>
 <!-- Цифровая исповедь -->
-<a class="content movie" href="digital-confession.html" aria-label="Цифровая исповедь — о фильме">
+<a class="content movie" href="digital-confession" aria-label="Цифровая исповедь — о фильме">
  <img src="assets/fast/poster-4.webp" alt="Постер «Цифровая исповедь»">
  <span>О ФИЛЬМЕ →</span>
 </a>
 <!-- Работы -->
 <section class="content works">
- <h2><a href="works.html">Работы ↗</a> <span>[06]</span></h2>
- <a href="digital-confession.html"><span class="frame confession-title"><img src="assets/covers/confession.webp" alt=""></span><span>Цифровая исповедь<small>2026 / 22 мин</small></span><span>→</span></a>
- <a href="moya-smena.html"><img src="assets/fast/smena-home.webp" alt=""><span>Моя смена<small>2026 / 6 серий</small></span><span>→</span></a>
- <a href="sila-kultury.html"><span class="frame culture"><img src="assets/fast/culture-home.webp" alt=""></span><span>Сила культуры<small>2025 / 6 серий</small></span><span>→</span></a>
- <a href="starye-filmy.html"><span class="frame mountains"><img src="assets/fast/films-mountains.webp" alt=""><svg aria-hidden="true" viewBox="0 0 900 505">
+ <h2><a href="works">Работы ↗</a> <span>[06]</span></h2>
+ <a href="digital-confession"><span class="frame confession-title"><img src="assets/covers/confession.webp" alt=""></span><span>Цифровая исповедь<small>2026 / 22 мин</small></span><span>→</span></a>
+ <a href="moya-smena"><img src="assets/fast/smena-home.webp" alt=""><span>Моя смена<small>2026 / 6 серий</small></span><span>→</span></a>
+ <a href="sila-kultury"><span class="frame culture"><img src="assets/fast/culture-home.webp" alt=""></span><span>Сила культуры<small>2025 / 6 серий</small></span><span>→</span></a>
+ <a href="starye-filmy"><span class="frame mountains"><img src="assets/fast/films-mountains.webp" alt=""><svg aria-hidden="true" viewBox="0 0 900 505">
  <defs><filter id="lettering" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 5 0 0 -3.1"/></filter><filter id="old-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 12 0 0 -7.5"/><feMorphology operator="dilate" radius="4"/></filter>
  <mask id="old-title" maskUnits="userSpaceOnUse" x="220" y="185" width="460" height="140"><image href="assets/fast/films-mountains.webp" width="900" height="505" filter="url(#old-ink)"/></mask>
  <clipPath id="title-bounds"><rect x="220" y="185" width="460" height="140"/></clipPath></defs>
  <image href="assets/fast/mountains-clean.webp" width="900" height="505" preserveAspectRatio="none" mask="url(#old-title)"/>
  <g transform="translate(450 252.5) scale(1.63) translate(-448 -253)" clip-path="url(#title-bounds)"><image href="assets/fast/films-mountains.webp" width="900" height="505" filter="url(#lettering)"/></g></svg></span><span>Старые фильмы о главном<small>2026 / 7 серий</small></span><span>→</span></a>
- <a href="archstoyanie.html"><span class="frame arch"><img src="assets/fast/arch-home.webp?v=2" alt=""></span><span>Архстояние<small>2023 / 3 фильма</small></span><span>→</span></a>
- <a href="tishina.html"><span class="frame silence"><img src="assets/fast/silence-home.webp?v=2" alt=""><svg aria-hidden="true" viewBox="0 0 1326 745">
+ <a href="archstoyanie"><span class="frame arch"><img src="assets/fast/arch-home.webp?v=2" alt=""></span><span>Архстояние<small>2023 / 3 фильма</small></span><span>→</span></a>
+ <a href="tishina"><span class="frame silence"><img src="assets/fast/silence-home.webp?v=2" alt=""><svg aria-hidden="true" viewBox="0 0 1326 745">
  <defs><clipPath id="instrument"><rect x="532" y="192" width="260" height="360"/></clipPath><filter id="metronome" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 5 0 0 -2.95"/><feMorphology operator="dilate" radius="1.25"/></filter></defs>
  <g transform="translate(663 372.5) scale(1.7) translate(-663 -372.5)" clip-path="url(#instrument)"><image href="assets/fast/silence-metronome.webp" width="1326" height="745" filter="url(#metronome)"/></g>
  <path d="M450 390H76m32 -32 -32 32 32 32 M852 390H1250m-32 -32 32 32 -32 32" stroke="white" fill="none" stroke-width="9"/></svg></span><span>Тишина<small>2023 / 5 мин</small></span><span>→</span></a>
  
 </section>
 <!-- Обо мне -->
-<a class="content about" href="about.html">
+<a class="content about" href="about">
  <h2>Обо мне <span>↗</span></h2>
  <p>Работаю на стыке документального кино и новых технологий.</p><p>Мне интересно, как устроена реальность. И какой она могла бы быть.</p>
 </a>

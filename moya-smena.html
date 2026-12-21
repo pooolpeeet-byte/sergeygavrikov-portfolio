@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8">
+<script>
+if(location.protocol==='https:' && location.hostname==='sergeygavrikov.pro' && /(?:\.html|^\/index)$/.test(location.pathname)){
+ history.replaceState(history.state,'',location.pathname.replace(/\.html$/,'').replace(/^\/index$/,'/')+location.search+location.hash)
+}
+</script>
 <style>
 html{background:#f6f6f2}html[data-theme=dark]{background:#141414}
 html.preparing body{visibility:hidden}
@@ -22,15 +27,16 @@ html.preparing body{visibility:hidden}
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
-<link rel="canonical" href="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/moya-smena.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://sergeygavrikov.pro/#website", "url": "https://sergeygavrikov.pro/", "name": "Сергей Гавриков", "alternateName": "Sergey Gavrikov", "inLanguage": "ru", "author": {"@id": "https://sergeygavrikov.pro/#person"}}, {"@type": "Person", "@id": "https://sergeygavrikov.pro/#person", "name": "Сергей Гавриков", "alternateName": ["Sergey Gavrikov", "sergeygavrikov"], "jobTitle": "Режиссёр и оператор документального кино", "url": "https://sergeygavrikov.pro/about", "image": "https://sergeygavrikov.pro/assets/portrait.jpg", "sameAs": ["https://www.instagram.com/director_serega/", "https://vk.com/sergegavrikov"]}, {"@type": "WebPage", "@id": "https://sergeygavrikov.pro/moya-smena#page", "url": "https://sergeygavrikov.pro/moya-smena", "name": "Моя смена — Сергей Гавриков", "description": "Шесть женщин рассказывают, как решились сменить профессию и чему научились на новой работе.", "inLanguage": "ru", "isPartOf": {"@id": "https://sergeygavrikov.pro/#website"}, "author": {"@id": "https://sergeygavrikov.pro/#person"}, "image": "https://sergeygavrikov.pro/assets/social/moya-smena.jpg"}]}</script>
+<link rel="canonical" href="https://sergeygavrikov.pro/moya-smena">
 <meta name="description" content="Шесть женщин рассказывают, как решились сменить профессию и чему научились на новой работе.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Сергей Гавриков">
 <meta property="og:title" content="Моя смена — Сергей Гавриков">
 <meta property="og:description" content="Шесть женщин рассказывают, как решились сменить профессию и чему научились на новой работе.">
-<meta property="og:url" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/moya-smena.html">
-<meta property="og:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/moya-smena.jpg">
+<meta property="og:url" content="https://sergeygavrikov.pro/moya-smena">
+<meta property="og:image" content="https://sergeygavrikov.pro/assets/social/moya-smena.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,7 +44,7 @@ html.preparing body{visibility:hidden}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Моя смена — Сергей Гавриков">
 <meta name="twitter:description" content="Шесть женщин рассказывают, как решились сменить профессию и чему научились на новой работе.">
-<meta name="twitter:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/moya-smena.jpg"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="twitter:image" content="https://sergeygavrikov.pro/assets/social/moya-smena.jpg"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Моя смена — Сергей Гавриков</title>
 <script>document.documentElement.dataset.theme='dark';try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js?v=layout9"></script>
@@ -48,7 +54,7 @@ html.preparing body{visibility:hidden}
 
 </head><body>
 <main data-grid="film" class="confession stills">
-<header><a href="index.html"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">Серии и описание</button></header>
+<header><a href="./"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">Серии и описание</button></header>
 <section class="hero">
 <div class="poster"><img src="assets/fast/moya-smena-sg3.webp" alt="Постер «Моя смена»"></div>
 <div class="intro shift-intro">
@@ -79,7 +85,7 @@ html.preparing body{visibility:hidden}
 <a class="other" href="https://dzen.ru/video/watch/69ad1afbaba7ff19cc197e21" target="_blank" rel="noopener">Сварщик <span>↗</span></a>
 </div>
 <div class="detail"><h2>Как мы снимали</h2><p>У нас было пять операторов и, как правило, один съёмочный день на героиню. Мы снимали женщин за работой. Так в кадре оставались и привычные движения, и сложность самой профессии.</p><p>Затем мы собрали из этих историй полнометражный альманах (54 минуты). Месяц работали над сценарием, чтобы шесть отдельных рассказов сложились в один фильм.</p></div></section>
-<footer><a rel="prev" href="digital-confession.html">← Цифровая исповедь</a><a rel="next" href="sila-kultury.html">Сила культуры →</a></footer>
+<footer><a rel="prev" href="digital-confession">← Цифровая исповедь</a><a rel="next" href="sila-kultury">Сила культуры →</a></footer>
 </main>
 
 <script src="assets/film-player.js?v=7"></script>

@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8">
+<script>
+if(location.protocol==='https:' && location.hostname==='sergeygavrikov.pro' && /(?:\.html|^\/index)$/.test(location.pathname)){
+ history.replaceState(history.state,'',location.pathname.replace(/\.html$/,'').replace(/^\/index$/,'/')+location.search+location.hash)
+}
+</script>
 <style>
 html{background:#f6f6f2}html[data-theme=dark]{background:#141414}
 html.preparing body{visibility:hidden}
@@ -22,15 +27,16 @@ html.preparing body{visibility:hidden}
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
-<link rel="canonical" href="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/sila-kultury.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://sergeygavrikov.pro/#website", "url": "https://sergeygavrikov.pro/", "name": "Сергей Гавриков", "alternateName": "Sergey Gavrikov", "inLanguage": "ru", "author": {"@id": "https://sergeygavrikov.pro/#person"}}, {"@type": "Person", "@id": "https://sergeygavrikov.pro/#person", "name": "Сергей Гавриков", "alternateName": ["Sergey Gavrikov", "sergeygavrikov"], "jobTitle": "Режиссёр и оператор документального кино", "url": "https://sergeygavrikov.pro/about", "image": "https://sergeygavrikov.pro/assets/portrait.jpg", "sameAs": ["https://www.instagram.com/director_serega/", "https://vk.com/sergegavrikov"]}, {"@type": "WebPage", "@id": "https://sergeygavrikov.pro/sila-kultury#page", "url": "https://sergeygavrikov.pro/sila-kultury", "name": "Сила культуры — Сергей Гавриков", "description": "Как театры, музеи и библиотеки продолжали работать в годы Великой Отечественной войны.", "inLanguage": "ru", "isPartOf": {"@id": "https://sergeygavrikov.pro/#website"}, "author": {"@id": "https://sergeygavrikov.pro/#person"}, "image": "https://sergeygavrikov.pro/assets/social/sila-kultury.jpg"}]}</script>
+<link rel="canonical" href="https://sergeygavrikov.pro/sila-kultury">
 <meta name="description" content="Как театры, музеи и библиотеки продолжали работать в годы Великой Отечественной войны.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Сергей Гавриков">
 <meta property="og:title" content="Сила культуры — Сергей Гавриков">
 <meta property="og:description" content="Как театры, музеи и библиотеки продолжали работать в годы Великой Отечественной войны.">
-<meta property="og:url" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/sila-kultury.html">
-<meta property="og:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/sila-kultury.jpg">
+<meta property="og:url" content="https://sergeygavrikov.pro/sila-kultury">
+<meta property="og:image" content="https://sergeygavrikov.pro/assets/social/sila-kultury.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,7 +44,7 @@ html.preparing body{visibility:hidden}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Сила культуры — Сергей Гавриков">
 <meta name="twitter:description" content="Как театры, музеи и библиотеки продолжали работать в годы Великой Отечественной войны.">
-<meta name="twitter:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/sila-kultury.jpg"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="twitter:image" content="https://sergeygavrikov.pro/assets/social/sila-kultury.jpg"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сила культуры — Сергей Гавриков</title>
 <script>document.documentElement.dataset.theme='dark';try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js?v=layout9"></script>
@@ -48,7 +54,7 @@ html.preparing body{visibility:hidden}
 
 </head><body>
 <main data-grid="film" class="confession stills">
-<header><a href="index.html"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">Серии и описание</button></header>
+<header><a href="./"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">Серии и описание</button></header>
 <section class="hero">
 <div class="poster"><img src="assets/fast/sila-kultury-vertical.webp" alt="Постер «Сила культуры»"></div>
 <div class="intro shift-intro">
@@ -79,7 +85,7 @@ html.preparing body{visibility:hidden}
 <a class="other" href="https://dzen.ru/video/watch/681b27bb3d103744c85d2797" target="_blank" rel="noopener">Музеи <span>↗</span></a>
 </div>
 <div class="detail"><h2>От сценария до монтажа</h2><p>Я вёл проект от поэпизодного плана до финального монтажа. Искал темы и архивные материалы, писал сценарий и выбирал, как снять каждую историю. Среди героев сериала — Третьяковская галерея, Большой театр, Московская филармония и Российская национальная библиотека.</p><p>Премьера прошла в кинотеатре «Художественный». Проект получил серебро bema! и две бронзовые награды — Silver Mercury и Red Apple.</p></div></section>
-<footer><a rel="prev" href="moya-smena.html">← Моя смена</a><a rel="next" href="starye-filmy.html">Старые фильмы о главном →</a></footer>
+<footer><a rel="prev" href="moya-smena">← Моя смена</a><a rel="next" href="starye-filmy">Старые фильмы о главном →</a></footer>
 </main>
 
 <script src="assets/film-player.js?v=7"></script>

@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8">
+<script>
+if(location.protocol==='https:' && location.hostname==='sergeygavrikov.pro' && /(?:\.html|^\/index)$/.test(location.pathname)){
+ history.replaceState(history.state,'',location.pathname.replace(/\.html$/,'').replace(/^\/index$/,'/')+location.search+location.hash)
+}
+</script>
 <style>
 html{background:#f6f6f2}html[data-theme=dark]{background:#141414}
 html.preparing body{visibility:hidden}
@@ -22,15 +27,16 @@ html.preparing body{visibility:hidden}
 </script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
-<link rel="canonical" href="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/digital-confession.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://sergeygavrikov.pro/#website", "url": "https://sergeygavrikov.pro/", "name": "Сергей Гавриков", "alternateName": "Sergey Gavrikov", "inLanguage": "ru", "author": {"@id": "https://sergeygavrikov.pro/#person"}}, {"@type": "Person", "@id": "https://sergeygavrikov.pro/#person", "name": "Сергей Гавриков", "alternateName": ["Sergey Gavrikov", "sergeygavrikov"], "jobTitle": "Режиссёр и оператор документального кино", "url": "https://sergeygavrikov.pro/about", "image": "https://sergeygavrikov.pro/assets/portrait.jpg", "sameAs": ["https://www.instagram.com/director_serega/", "https://vk.com/sergegavrikov"]}, {"@type": "WebPage", "@id": "https://sergeygavrikov.pro/digital-confession#page", "url": "https://sergeygavrikov.pro/digital-confession", "name": "Цифровая исповедь — Сергей Гавриков", "description": "Одиннадцать человек рассказывают о страхах и победах. На экране вместо них — аватары.", "inLanguage": "ru", "isPartOf": {"@id": "https://sergeygavrikov.pro/#website"}, "author": {"@id": "https://sergeygavrikov.pro/#person"}, "image": "https://sergeygavrikov.pro/assets/social/digital-confession.jpg"}]}</script>
+<link rel="canonical" href="https://sergeygavrikov.pro/digital-confession">
 <meta name="description" content="Одиннадцать человек рассказывают о страхах и победах. На экране вместо них — аватары.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Сергей Гавриков">
 <meta property="og:title" content="Цифровая исповедь — Сергей Гавриков">
 <meta property="og:description" content="Одиннадцать человек рассказывают о страхах и победах. На экране вместо них — аватары.">
-<meta property="og:url" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/digital-confession.html">
-<meta property="og:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/digital-confession.jpg">
+<meta property="og:url" content="https://sergeygavrikov.pro/digital-confession">
+<meta property="og:image" content="https://sergeygavrikov.pro/assets/social/digital-confession.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,7 +44,7 @@ html.preparing body{visibility:hidden}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Цифровая исповедь — Сергей Гавриков">
 <meta name="twitter:description" content="Одиннадцать человек рассказывают о страхах и победах. На экране вместо них — аватары.">
-<meta name="twitter:image" content="https://pooolpeeet-byte.github.io/sergeygavrikov-portfolio/assets/social/digital-confession.jpg"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="twitter:image" content="https://sergeygavrikov.pro/assets/social/digital-confession.jpg"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Цифровая исповедь — Сергей Гавриков</title>
 <script>document.documentElement.dataset.theme='dark';try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <link rel="stylesheet" href="assets/project.css"><script defer src="assets/project.js?v=layout9"></script>
@@ -47,7 +53,7 @@ html.preparing body{visibility:hidden}
 
 </head><body>
 <main data-grid="film" class="confession">
-<header><a href="index.html"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">О проекте</button></header>
+<header><a href="./"><b>SG</b> ← На главную</a><button class="extra" aria-expanded="false">О проекте</button></header>
 <section class="hero">
 <div class="poster"><img src="assets/fast/poster_dc.webp" alt="Постер «Цифровой исповеди» с портретами героев"></div>
 <div class="intro">
@@ -71,7 +77,7 @@ html.preparing body{visibility:hidden}
 <section class="info"><div class="more"><h2>О фильме</h2><p>Одиннадцать человек рассказывают о своих страхах, неудачах и победах. Их голоса звучат в фильме, а лица на экране принадлежат аватарам, созданным с помощью ИИ.</p>
 <p>Фильм готовится к фестивалям. В открытом доступе пока только тизер и история проекта.</p></div>
 <div class="detail"><h2>Как я искал героев</h2><p>Для поиска участников я сделал сайт и чат-бота с помощью ИИ. В основе фильма остались документальные истории и настоящие голоса людей. Для каждой исповеди мы создали экранный образ.</p><p>Проект получил грант Фонда поддержки регионального кинематографа.</p></div></section>
-<footer><a rel="prev" href="tishina.html">← Тишина</a><a rel="next" href="moya-smena.html">Моя смена →</a></footer>
+<footer><a rel="prev" href="tishina">← Тишина</a><a rel="next" href="moya-smena">Моя смена →</a></footer>
 </main>
 <script src="assets/film-player.js?v=7"></script>
 <script>
