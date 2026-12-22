@@ -426,7 +426,7 @@ dialog{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
  dialog button{min-height:42px}
  .phone .tile>svg text[font-size="15"]{font-size:17px}
  .phone .tile>svg text[font-size="16"]{font-size:18px}
- .overview .grab,.overview .pause{display:none}
+ .phone .grab,.overview .grab,.overview .pause{display:none}
  main.compact .tools button.mode{border:0}
 }
 @media(pointer:coarse){.grab{touch-action:none}.flow .grab,.flow .pause{min-height:36px;min-width:36px}}
@@ -590,6 +590,9 @@ main .tile .grab,main .tile .grab:is(:hover,:focus){background:transparent}
 .tile.dark .grab:before{filter:invert(1);mix-blend-mode:difference}
 main .tile .grab:hover:before{background:radial-gradient(circle,#ff6439 1.4px,transparent 1.6px) 0 0/6px 6px;filter:none}
 .grab{right:7px;top:6px}
+@media(max-width:679px),(pointer:coarse) and (max-width:980px){
+ main .tile .grab{display:none}
+}
 .corner{position:absolute;z-index:9;width:20px;height:20px;transform:translate(-50%,-50%);cursor:nwse-resize;touch-action:none;display:grid;place-items:center}
 .corner:after{content:"";width:6px;height:6px;background:#969696}
 .corner:hover:after,.corner.active:after{width:11px;height:11px;background:#ff6439}
@@ -986,23 +989,23 @@ function geometry(t,g=viewportGrid()){
   g.H=Math.ceil(g.y+(row+.75)*step);
   return boxes
  }
- // Mobile overview: 20 columns, 38 reference rows. Keep the portrait square.
+ // Mobile overview: 20 columns, 34 reference rows.
  const mobile=overview&&g.W<680&&g.vertical&&nx===20;
  const presets=new Map();
  if(mobile){
-  const mapRows=Math.max(2,Math.round(ny*5/38));
-  const infoRows=Math.max(4,Math.round(ny*7/38));
+  const mapRows=Math.max(2,Math.round(ny*4/34));
+  const infoRows=Math.max(4,Math.round(ny*6/34));
   const top=ny-mapRows-infoRows;
-  const portrait=Math.min(10,Math.floor(top*.55));
-  const profile=Math.round(top*13/27);
-  const about=Math.max(2,Math.round(top*6/27));
+  const portrait=Math.round(top*8/24);
+  const profile=Math.round(top*13/24);
+  const about=Math.max(2,Math.round(top*4/24));
   function group(axis,sizes,...children){
    const node=[axis,...children];
    presets.set(node,sizes);
    return node
   }
   t=group('y',[top,infoRows,mapRows],
-   group('x',[10,10],
+   group('x',[11,9],
     group('y',[profile,top-profile],0,6),
     group('y',[portrait,about,top-portrait-about],2,4,3)),
    group('x',[11,9],1,5),7)
@@ -1035,7 +1038,7 @@ function geometry(t,g=viewportGrid()){
     remaining-=size[i];weight-=v
    })
   }
-  const key=(mobile?'overview-':'')+nx+'-'+JSON.stringify(n),saved=dimensions[key];
+  const key=(mobile?'overview-34-':'')+nx+'-'+JSON.stringify(n),saved=dimensions[key];
   const minimum=size.map(v=>Math.max(1,Math.ceil(v*(mobile ? .72 : .50))));
   if(Array.isArray(saved)&&saved.length===size.length&&saved.reduce((a,b)=>a+b,0)===axis&&saved.every((a,i)=>Number.isInteger(a)&&a>=minimum[i]))size.splice(0,size.length,...saved);
   kids.forEach((child,i)=>{
