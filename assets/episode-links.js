@@ -18,13 +18,15 @@
  function refresh(){
   for(const {link,button} of items){
    const style=getComputedStyle(link);
-   const hidden=style.display==='none'||style.visibility==='hidden'||style.opacity==='0';
+   const inheritedHidden=link.closest('.journal')&&getComputedStyle(link.parentElement).visibility==='hidden';
+   const hidden=style.display==='none'||(style.visibility==='hidden'&&!inheritedHidden)||style.opacity==='0';
    if(hidden&&!button.isConnected)link.after(button);
    if(!hidden&&button.isConnected)button.remove()
   }
  }
  const observer=new ResizeObserver(refresh);
  items.forEach(({link})=>observer.observe(link));
+ if(document.querySelector('.journal'))new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  window.addEventListener('pageshow',refresh);
  refresh()
 })();

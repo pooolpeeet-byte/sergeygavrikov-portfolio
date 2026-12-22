@@ -93,7 +93,7 @@ function portfolioGrid(W,V,overview=false){
    set('article','0px');set('bio','auto');
    if(W<=800)set('bio',px(units(page.querySelector('section').getBoundingClientRect().height)*s));
    set('article',px(Math.max(rows-head-foot,units(page.querySelector('article').getBoundingClientRect().height))*s));
-   panels+=',article section,aside,.shot,figcaption';
+   panels+=W<=800?',article section,aside,figure':',article section,aside,.shot,figcaption';
   }
   const H=Math.max(V,document.body.offsetHeight);
   for(const el of [back,front]){el.setAttribute('width',W);el.setAttribute('height',H)}
