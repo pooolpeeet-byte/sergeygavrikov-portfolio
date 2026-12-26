@@ -34,6 +34,7 @@ function portfolioGrid(W,V,overview=false){
   const W=document.documentElement.clientWidth,V=innerHeight;
   const {step:s,x,y:origin,nx,ny,flow}=portfolioGrid(W,V);
   const phoneFilm=kind==='film'&&W<=600&&W<=V;
+  const phoneVideo=phoneFilm&&!page.classList.contains('expanded')&&page.querySelector('.teaser-slot video');
   const y=phoneFilm?origin-s:origin;
   const rows=flow?Math.max(6,Math.floor((V-y-8)/s)):ny;
   const tracks=(count,n)=>Array.from({length:n},(_,i)=>px(s*(Math.round((i+1)*count/n)-Math.round(i*count/n)))).join(' ');
@@ -53,6 +54,7 @@ function portfolioGrid(W,V,overview=false){
   if(kind==='film'){
    const cols=Math.round(nx*(compact?.43:.4));
    const mid=rows-head-foot,hero=compact?mid:Math.round(mid*.62);
+   let heroRows=hero;
    const gallery=stack?Math.ceil(hero/2):hero;
    const bar=Math.max(1,Math.round(46/s));
    set('split',px(cols*s));set('intro',px(Math.floor(hero/2)*s));
@@ -60,23 +62,28 @@ function portfolioGrid(W,V,overview=false){
    if(page.querySelector('.teaser-slot')){
     const intro=page.querySelector('.shift-intro');
     const narrow=intro&&stack&&W<=600;
+    const summary=narrow?units(W<350?112:100):0;
     if(intro){
      const copy=page.querySelector('.synopsis');
      if(narrow){
       if(copy.parentNode===intro)intro.after(copy);
       panels+=',.synopsis';
-      set('summary',px(Math.ceil((W<350?112:100)/s)*s));
+      set('summary',px(summary*s));
      }else if(copy.parentNode!==intro)intro.querySelector('h1').after(copy)
     }
     let top=narrow?Math.min(14,Math.round(hero*.48)):stack?Math.min(Math.round(nx*.78),Math.round(hero*.59)):hero;
     if(phoneFilm&&narrow)top=Math.min(15,Math.round(hero*.52));
+    if(phoneVideo){
+     heroRows=top+summary+nx*9/16;
+     set('height',px((head+heroRows+foot)*s));
+    }
     const poster=phoneFilm?Math.min(10,Math.round(top*2/3)):Math.min(Math.round(top*1060/1500),stack?Math.floor(nx*.56):Math.floor(nx*.32));
     if(stack)set('intro',px(top*s));
     else set('split',px((Math.max(cols,poster+Math.ceil(nx*.175))+2)*s));
     set('poster',px(poster*s));
     panels+=',.poster,.teaser-slot';
    }else set('shots',tracks(stack?nx:nx-cols,page.querySelectorAll('.strip button').length));
-   set('rows',[head,hero,...(compact?[]:[mid-hero]),foot].map(n=>px(n*s)).join(' '));
+   set('rows',[head,heroRows,...(compact?[]:[mid-hero]),foot].map(n=>px(n*s)).join(' '));
    panels+=',.intro,.stage,.bar,.strip,.more,.detail';
    if(!compact)panels+=',.format-copy';
    if(page.classList.contains('expanded')&&stack)panels='header,footer,.info';
@@ -108,7 +115,8 @@ function portfolioGrid(W,V,overview=false){
    if(!r.width||!r.height)continue;
    const snap=(v,o)=>o+Math.round((v-o)/s)*s;
    const l=snap(r.left-frame.left,x),right=snap(r.right-frame.left,x);
-   const t=snap(r.top-frame.top,y),bottom=snap(r.bottom-frame.top,y);
+   const t=phoneVideo?r.top-frame.top:snap(r.top-frame.top,y);
+   const bottom=phoneVideo?r.bottom-frame.top:snap(r.bottom-frame.top,y);
    edges+='M'+l+' '+t+'H'+right+'V'+bottom+'H'+l+'Z';
    for(const a of [l,right])for(const b of [t,bottom])points.add(a+','+b)
   }
