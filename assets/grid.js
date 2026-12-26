@@ -62,15 +62,18 @@ function portfolioGrid(W,V,overview=false){
     const narrow=intro&&stack&&W<=600;
     const summary=narrow?units(W<350?112:100):0;
     if(intro){
-     const copy=page.querySelector('.synopsis')||intro.querySelector('p');
+     let copy=page.querySelector('.synopsis');
      if(narrow){
-      copy.classList.add('synopsis');
-      if(copy.parentNode===intro)intro.after(copy);
+      if(!copy){
+       copy=(page.querySelector('.more p')||intro.querySelector('p')).cloneNode(true);
+       copy.classList.add('synopsis');
+      }
+      if(copy.parentNode!==intro.parentNode)intro.after(copy);
       panels+=',.synopsis';
       set('summary',px(summary*s));
-     }else if(copy.parentNode!==intro){
-      intro.querySelector('h1').after(copy);
-      if(!intro.classList.contains('shift-intro'))copy.classList.remove('synopsis');
+     }else if(copy&&copy.parentNode!==intro){
+      if(intro.classList.contains('shift-intro'))intro.querySelector('h1').after(copy);
+      else copy.remove();
      }
     }
     const media=Math.min(11,Math.round((hero-summary)*.42));
