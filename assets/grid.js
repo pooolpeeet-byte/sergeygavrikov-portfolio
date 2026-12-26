@@ -101,11 +101,14 @@ function portfolioGrid(W,V,overview=false){
   for(let i=-Math.floor(x/s);x+i*s<=W;i++)grid+='M'+(x+i*s)+' 0V'+H;
   for(let i=-Math.floor(y/s);y+i*s<=H;i++)grid+='M0 '+(y+i*s)+'H'+W;
   const points=new Set(),arm=Math.min(8,s*.19);
+  // При зуме и отскоке iOS измеряем панели относительно самой SVG-сетки.
+  const frame=front.getBoundingClientRect();
   for(const el of page.querySelectorAll(panels)){
    const r=el.getBoundingClientRect();
    if(!r.width||!r.height)continue;
    const snap=(v,o)=>o+Math.round((v-o)/s)*s;
-   const l=snap(r.left,x),t=snap(r.top+scrollY,y),right=snap(r.right,x),bottom=snap(r.bottom+scrollY,y);
+   const l=snap(r.left-frame.left,x),right=snap(r.right-frame.left,x);
+   const t=snap(r.top-frame.top,y),bottom=snap(r.bottom-frame.top,y);
    edges+='M'+l+' '+t+'H'+right+'V'+bottom+'H'+l+'Z';
    for(const a of [l,right])for(const b of [t,bottom])points.add(a+','+b)
   }
@@ -120,6 +123,15 @@ function portfolioGrid(W,V,overview=false){
  document.fonts.ready.then(layout);
  addEventListener('load',layout);
  addEventListener('resize',layout);
+ const viewport=window.visualViewport;
+ if(viewport&&navigator.maxTouchPoints){
+  let zoomed=Math.abs(viewport.scale-1)>.001;
+  viewport.addEventListener('resize',()=>{
+   const active=Math.abs(viewport.scale-1)>.001;
+   if(zoomed&&!active)requestAnimationFrame(layout);
+   zoomed=active;
+  });
+ }
  const slot=page.querySelector('.teaser-slot');
  if(slot){
   // Рамку задаёт ячейка, которая остаётся в сетке при развороте видео.
