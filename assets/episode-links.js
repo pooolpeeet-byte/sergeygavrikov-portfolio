@@ -18,7 +18,7 @@
  function refresh(){
   for(const {link,button} of items){
    const style=getComputedStyle(link);
-   const inheritedHidden=link.closest('.journal')&&getComputedStyle(link.parentElement).visibility==='hidden';
+   const inheritedHidden=getComputedStyle(link.parentElement).visibility==='hidden';
    const hidden=style.display==='none'||(style.visibility==='hidden'&&!inheritedHidden)||style.opacity==='0';
    if(hidden&&!button.isConnected)link.after(button);
    if(!hidden&&button.isConnected)button.remove()

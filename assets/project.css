@@ -1,4 +1,4 @@
-@font-face{font-family:"PT Mono";src:url(PTMono.ttf)}
+@font-face{font-family:"PT Mono";src:url(PTMono.woff2);font-display:swap}
 *{box-sizing:border-box}
 :root{--bg:#f6f6f2;--paper:#f8f8f4;--ink:#131414;--muted:#565858;--line:#aaa;--grid:#dededa;--step:min(4.54vw,76px);--accent:#ff6439}
 :root[data-theme=dark]{--bg:#141414;--paper:#1b1c1e;--ink:#f4f3ec;--muted:#bcbdb8;--line:#505255;--grid:#292a2c}

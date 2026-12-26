@@ -9,10 +9,10 @@
  }
  function state(){
   const full=document.fullscreenElement===box||document.webkitFullscreenElement===box;
-  if(video.paused)icon(toggle,'Воспроизвести','M6 4L20 12 6 20Z');
-  else icon(toggle,'Пауза','M8 4V20M16 4V20');
-  icon(volume,video.muted?'Включить звук':'Выключить звук','M3 9H7L12 5V19L7 15H3Z '+(video.muted?'M16 9L22 15M22 9L16 15':'M15 8Q19 12 15 16M18 5Q25 12 18 19'));
-  icon(expand,full?'Выйти из полноэкранного режима':'На весь экран',full?'M3 9H9V3M15 3V9H21M3 15H9V21M15 21V15H21':'M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15')
+  if(video.paused)icon(toggle,(document.documentElement.lang==='en'?'Play':'Воспроизвести'),'M6 4L20 12 6 20Z');
+  else icon(toggle,(document.documentElement.lang==='en'?'Pause':'Пауза'),'M8 4V20M16 4V20');
+  icon(volume,video.muted?(document.documentElement.lang==='en'?'Unmute':'Включить звук'):(document.documentElement.lang==='en'?'Mute':'Выключить звук'),'M3 9H7L12 5V19L7 15H3Z '+(video.muted?'M16 9L22 15M22 9L16 15':'M15 8Q19 12 15 16M18 5Q25 12 18 19'));
+  icon(expand,full?(document.documentElement.lang==='en'?'Exit full screen':'Выйти из полноэкранного режима'):(document.documentElement.lang==='en'?'Full screen':'На весь экран'),full?'M3 9H9V3M15 3V9H21M3 15H9V21M15 21V15H21':'M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15')
  }
  function sync(){
   if(!Number.isFinite(video.duration))return;
@@ -21,7 +21,7 @@
   range.style.setProperty('--at',100*video.currentTime/video.duration+'%');
   get('output').textContent=format(video.currentTime);
   get('.duration').textContent=format(video.duration);
-  range.setAttribute('aria-valuetext',format(video.currentTime)+' из '+format(video.duration))
+  range.setAttribute('aria-valuetext',format(video.currentTime)+(document.documentElement.lang==='en'?' of ':' из ')+format(video.duration))
  }
  let timer;
  function reveal(){

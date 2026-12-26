@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sergeygavrikov.pro/</loc></url>
   <url><loc>https://sergeygavrikov.pro/about</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/about</loc></url>
   <url><loc>https://sergeygavrikov.pro/archstoyanie</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/archstoyanie</loc></url>
   <url><loc>https://sergeygavrikov.pro/digital-confession</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/digital-confession</loc></url>
+  <url><loc>https://sergeygavrikov.pro/</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/</loc></url>
   <url><loc>https://sergeygavrikov.pro/moya-smena</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/moya-smena</loc></url>
   <url><loc>https://sergeygavrikov.pro/sila-kultury</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/sila-kultury</loc></url>
   <url><loc>https://sergeygavrikov.pro/starye-filmy</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/starye-filmy</loc></url>
   <url><loc>https://sergeygavrikov.pro/tishina</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/tishina</loc></url>
   <url><loc>https://sergeygavrikov.pro/works</loc></url>
+  <url><loc>https://sergeygavrikov.pro/en/works</loc></url>
 </urlset>

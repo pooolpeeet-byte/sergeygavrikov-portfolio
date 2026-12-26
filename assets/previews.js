@@ -7,6 +7,7 @@ const trailers = {
 
 for (const figure of document.querySelectorAll('section figure')) {
   const slug = figure.parentElement.getAttribute('href').replace('.html', '');
+  const prefix = document.documentElement.lang === 'en' ? '../' : '';
   let session;
 
   function stop() {
@@ -37,7 +38,7 @@ for (const figure of document.querySelectorAll('section figure')) {
   async function slide(signal, index = 1) {
     if (signal.aborted) return;
     const frame = new Image();
-    frame.src = 'assets/stills/' + slug + '-' + index + '.webp';
+    frame.src = prefix + 'assets/stills/' + slug + '-' + index + '.webp';
     try {
       await frame.decode();
       show(frame, signal);
@@ -55,7 +56,7 @@ for (const figure of document.querySelectorAll('section figure')) {
     video.muted = true;
     video.playsInline = true;
     video.loop = true;
-    video.src = 'assets/' + trailers[slug];
+    video.src = prefix + 'assets/' + trailers[slug];
     signal.addEventListener('abort', () => video.pause(), {once:true});
     try {
       await video.play();

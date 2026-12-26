@@ -2,6 +2,8 @@
 <html lang="ru"><head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://mc.yandex.ru 'sha256-gDOOLkCyhCeLULLTrdN1oPuZwm6A+fvylQ+ONmNo7oo=' 'sha256-hxJTousYyo6aWJhnvaavch9fn09pk10kWRjqyRkdIXk=' 'sha256-LR6x5okdd41o75ZMOPw2aOqRrSlXqociHJPvEmQWLug=' 'sha256-uwsLRTWrdwNAQxQNQvupTX4m9prkAefevXyy5CfQw7M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com; connect-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<link rel="preload" href="assets/PTMono.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="assets/language.js"></script>
 <script defer="" src="assets/analytics.js"></script>
 <meta name="google-site-verification" content="VdS0XB2z1AZG70Hc46TLhXqlooHVZtAYQsuh_5ToXqQ">
 <script>
@@ -31,6 +33,9 @@ html.preparing body{visibility:hidden}
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sergeygavrikov.pro/#website","url":"https://sergeygavrikov.pro/","name":"Сергей Гавриков","alternateName":"Sergey Gavrikov","inLanguage":"ru","author":{"@id":"https://sergeygavrikov.pro/#person"}},{"@type":"Person","@id":"https://sergeygavrikov.pro/#person","name":"Сергей Гавриков","alternateName":["Гавриков Сергей","СергейГавриков","Sergey Gavrikov","sergeygavrikov"],"jobTitle":"Режиссёр и оператор документального кино","url":"https://sergeygavrikov.pro/about","image":"https://sergeygavrikov.pro/assets/portrait.jpg","sameAs":["https://www.instagram.com/director_serega/","https://vk.com/sergegavrikov"]},{"@type":"WebPage","@id":"https://sergeygavrikov.pro/#page","url":"https://sergeygavrikov.pro/","name":"Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино","description":"Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино. Фильмы, сериалы, экспериментальные проекты и контакты для связи.","inLanguage":"ru","isPartOf":{"@id":"https://sergeygavrikov.pro/#website"},"author":{"@id":"https://sergeygavrikov.pro/#person"},"image":"https://sergeygavrikov.pro/assets/uploads/e7284ea0ac83c5cc97f74bbdf1b08d966677750281e7affee2b869d9e380656d.jpg","mainEntity":{"@id":"https://sergeygavrikov.pro/#person"}}]}</script>
+<link rel="alternate" hreflang="ru" href="https://sergeygavrikov.pro/">
+<link rel="alternate" hreflang="en" href="https://sergeygavrikov.pro/en/">
+<link rel="alternate" hreflang="x-default" href="https://sergeygavrikov.pro/">
 <link rel="canonical" href="https://sergeygavrikov.pro/">
 <meta name="description" content="Сергей Гавриков (Sergey Gavrikov) — режиссёр и оператор документального кино. Фильмы, сериалы, экспериментальные проекты и контакты для связи.">
 <meta property="og:type" content="website">
@@ -49,7 +54,7 @@ html.preparing body{visibility:hidden}
 <meta name="twitter:description" content="Режиссёр и оператор документального кино. Фильмы, сериалы, экспериментальные проекты и контакты для связи.">
 <meta name="twitter:image" content="https://sergeygavrikov.pro/assets/uploads/e7284ea0ac83c5cc97f74bbdf1b08d966677750281e7affee2b869d9e380656d.jpg">
 <script defer="" src="assets/episode-links.js?v=2"></script>
-<script src="assets/grid.js?v=fast1"></script>
+<link rel="preload" href="assets/grid.js?v=fast1" as="script">
 <script>
 
 let chosenTheme=null;
@@ -163,9 +168,10 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
-<style>@font-face{font-family:"PT Mono";src:url(assets/PTMono.ttf)}*{box-sizing:border-box}body{margin:0;background:#f6f6f2}main{position:relative;margin:auto;max-width:2100px;aspect-ratio:1900/1140}svg{position:absolute;height:auto;display:block}a{cursor:pointer}a:hover,a:focus{opacity:.73}@media(max-width:1000px){main{display:flex;flex-direction:column;gap:0;padding:14px;max-width:620px}svg{position:static;width:100%!important}}</style>
+<style>@font-face{font-family:"PT Mono";src:url(assets/PTMono.woff2);font-display:swap}*{box-sizing:border-box}body{margin:0;background:#f6f6f2}main{position:relative;margin:auto;max-width:2100px;aspect-ratio:1900/1140}svg{position:absolute;height:auto;display:block}a{cursor:pointer}a:hover,a:focus{opacity:.73}@media(max-width:1000px){main{display:flex;flex-direction:column;gap:0;padding:14px;max-width:620px}svg{position:static;width:100%!important}}</style>
 <style>.guide{pointer-events:none}main [role=button]:hover{filter:contrast(1.15)}@media(max-width:1000px){.guide{display:none}main>svg{outline:1px solid #aaa}}</style>
 <!-- Карточки главной страницы. Текст редактируется внутри секций content. -->
+<link rel="stylesheet" href="assets/language.css">
 </head>
 <body>
 <main>
@@ -184,26 +190,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <div class="social"><a href="https://t.me/SG1147" target="_blank">@sg1147 ↗</a><a href="mailto:sg@1147.pro">sg@1147.pro</a></div>
 </section>
 <!-- Фото -->
-<div class="content photo"><img src="assets/portrait.jpg" alt="Сергей Гавриков"></div>
+<div class="content photo"><img loading="lazy" src="assets/portrait.jpg" alt="Сергей Гавриков"></div>
 <!-- Цифровая исповедь -->
 <a class="content movie" href="digital-confession" aria-label="Цифровая исповедь — о фильме">
- <img src="assets/fast/poster-4.webp" alt="Постер «Цифровая исповедь»">
+ <img loading="lazy" fetchpriority="low" src="assets/fast/poster-4.webp" alt="Постер «Цифровая исповедь»">
  <span>О ФИЛЬМЕ →</span>
 </a>
 <!-- Работы -->
 <section class="content works">
  <h2><a href="works">Работы ↗</a> <span>[06]</span></h2>
- <a href="digital-confession"><span class="frame confession-title"><img src="assets/covers/confession.webp" alt=""></span><span>Цифровая исповедь<small>2026 / 22 мин</small></span><span>→</span></a>
- <a href="moya-smena"><img src="assets/fast/smena-home.webp" alt=""><span>Моя смена<small>2026 / 6 серий</small></span><span>→</span></a>
- <a href="sila-kultury"><span class="frame culture"><img src="assets/fast/culture-home.webp" alt=""></span><span>Сила культуры<small>2025 / 6 серий</small></span><span>→</span></a>
+ <a href="digital-confession"><span class="frame confession-title"><img src="assets/covers/confession.webp" loading="lazy" fetchpriority="low" srcset="assets/mobile/confession.webp 340w, assets/covers/confession.webp 900w" sizes="(max-width: 700px) 95px, 900px" alt=""></span><span>Цифровая исповедь<small>2026 / 22 мин</small></span><span>→</span></a>
+ <a href="moya-smena"><img src="assets/fast/smena-home.webp" loading="lazy" fetchpriority="low" srcset="assets/mobile/smena-home.webp 340w, assets/fast/smena-home.webp 900w" sizes="(max-width: 700px) 95px, 900px" alt=""><span>Моя смена<small>2026 / 6 серий</small></span><span>→</span></a>
+ <a href="sila-kultury"><span class="frame culture"><img src="assets/fast/culture-home.webp" loading="lazy" fetchpriority="low" srcset="assets/mobile/culture-home.webp 340w, assets/fast/culture-home.webp 900w" sizes="(max-width: 700px) 95px, 900px" alt=""></span><span>Сила культуры<small>2025 / 6 серий</small></span><span>→</span></a>
  <a href="starye-filmy"><span class="frame mountains"><img src="assets/fast/films-mountains.webp" alt=""><svg aria-hidden="true" viewBox="0 0 900 505">
  <defs><filter id="lettering" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 5 0 0 -3.1"></feColorMatrix></filter><filter id="old-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 12 0 0 -7.5"></feColorMatrix><feMorphology operator="dilate" radius="4"></feMorphology></filter>
  <mask id="old-title" maskUnits="userSpaceOnUse" x="220" y="185" width="460" height="140"><image href="assets/fast/films-mountains.webp" width="900" height="505" filter="url(#old-ink)"></image></mask>
  <clipPath id="title-bounds"><rect x="220" y="185" width="460" height="140"></rect></clipPath></defs>
  <image href="assets/fast/mountains-clean.webp" width="900" height="505" preserveAspectRatio="none" mask="url(#old-title)"></image>
  <g transform="translate(450 252.5) scale(1.63) translate(-448 -253)" clip-path="url(#title-bounds)"><image href="assets/fast/films-mountains.webp" width="900" height="505" filter="url(#lettering)"></image></g></svg></span><span>Старые фильмы о главном<small>2026 / 7 серий</small></span><span>→</span></a>
- <a href="archstoyanie"><span class="frame arch"><img src="assets/fast/arch-home.webp?v=2" alt=""></span><span>Архстояние<small>2023 / 3 фильма</small></span><span>→</span></a>
- <a href="tishina"><span class="frame silence"><img src="assets/fast/silence-home.webp?v=2" alt=""><svg aria-hidden="true" viewBox="0 0 1326 745">
+ <a href="archstoyanie"><span class="frame arch"><img src="assets/fast/arch-home.webp?v=2" loading="lazy" fetchpriority="low" srcset="assets/mobile/arch-home.webp 340w, assets/fast/arch-home.webp 900w" sizes="(max-width: 700px) 95px, 900px" alt=""></span><span>Архстояние<small>2023 / 3 фильма</small></span><span>→</span></a>
+ <a href="tishina"><span class="frame silence"><img src="assets/fast/silence-home.webp?v=2" loading="lazy" fetchpriority="low" srcset="assets/mobile/silence-home.webp 340w, assets/fast/silence-home.webp 900w" sizes="(max-width: 700px) 95px, 900px" alt=""><svg aria-hidden="true" viewBox="0 0 1326 745">
  <defs><clipPath id="instrument"><rect x="532" y="192" width="260" height="360"></rect></clipPath><filter id="metronome" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 5 0 0 -2.95"></feColorMatrix><feMorphology operator="dilate" radius="1.25"></feMorphology></filter></defs>
  <g transform="translate(663 372.5) scale(1.7) translate(-663 -372.5)" clip-path="url(#instrument)"><image href="assets/fast/silence-metronome.webp" width="1326" height="745" filter="url(#metronome)"></image></g>
  <path d="M450 390H76m32 -32 -32 32 32 32 M852 390H1250m-32 -32 32 32 -32 32" stroke="white" fill="none" stroke-width="9"></path></svg></span><span>Тишина<small>2023 / 5 мин</small></span><span>→</span></a>
@@ -709,6 +715,7 @@ main .bio .social a:is(:hover,:focus-visible){color:#ff6439;opacity:1}
  .overview .totals{font-size:min(2.6cqi,8.6cqb)}
 }
 </style>
+<script src="assets/grid.js?v=fast1"></script>
 <script>
 const main=document.querySelector('main'),sv=[...main.querySelectorAll('main>.content')],ids=[0,2,3,6,4,5,7,1],tiles=[],names=['Профиль','Серый док','Портрет','Цифровая исповедь','Обо мне','В цифрах','Работы','География'];
 const tools=document.createElement('div');tools.className='tools';tools.innerHTML='<span aria-live="polite">⠿ Перемещение за ручку · Размер за границу или угол</span><button>↺ Сбросить сетку</button>';main.append(tools);

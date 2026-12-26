@@ -34,7 +34,7 @@
   const b=document.createElement('button');
   b.type='button';
   b.className='frame-arrow '+(delta<0?'prev':'next');
-  b.setAttribute('aria-label',delta<0?'Предыдущий кадр':'Следующий кадр');
+  b.setAttribute('aria-label',delta<0?(document.documentElement.lang==='en'?'Previous frame':'Предыдущий кадр'):(document.documentElement.lang==='en'?'Next frame':'Следующий кадр'));
   b.onclick=()=>change(delta);
   return b
  });

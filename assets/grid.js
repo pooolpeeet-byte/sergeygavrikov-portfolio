@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const photo=document.querySelector('.content.photo');
  if(!photo)return;
  const sea=new Image();
- sea.alt='Сергей Гавриков';
+ sea.alt=(document.documentElement.lang==='en'?'Sergey Gavrikov':'Сергей Гавриков');
  sea.className='sea';
 
  const style=document.createElement('style');
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  function loadSea(){
   if(document.documentElement.dataset.theme!=='light')return;
   observer.disconnect();
-  for(const layer of [sea,person,face])layer.src='assets/fast/portrait-light.webp';
+  for(const layer of [sea,person,face])layer.src=(document.documentElement.lang==='en'?'../':'')+'assets/fast/portrait-light.webp';
  }
  const observer=new MutationObserver(loadSea);
  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

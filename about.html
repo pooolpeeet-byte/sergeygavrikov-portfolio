@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ru" data-theme="dark"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://mc.yandex.ru 'sha256-gDOOLkCyhCeLULLTrdN1oPuZwm6A+fvylQ+ONmNo7oo=' 'sha256-hxJTousYyo6aWJhnvaavch9fn09pk10kWRjqyRkdIXk=' 'sha256-gvgF24qVYpsk2NqGwO3CExD3bO8zY9jJo3lE34lmaPU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com; connect-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<link rel="preload" href="assets/PTMono.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="assets/language.js"></script>
 <script defer src="assets/analytics.js"></script>
 <script>
 if(location.protocol==='https:' && location.hostname==='sergeygavrikov.pro' && /(?:\.html|^\/index)$/.test(location.pathname)){
@@ -29,6 +31,9 @@ html.preparing body{visibility:hidden}
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sergeygavrikov.pro/#website","url":"https://sergeygavrikov.pro/","name":"Сергей Гавриков","alternateName":"Sergey Gavrikov","inLanguage":"ru","author":{"@id":"https://sergeygavrikov.pro/#person"}},{"@type":"Person","@id":"https://sergeygavrikov.pro/#person","name":"Сергей Гавриков","alternateName":["Гавриков Сергей","СергейГавриков","Sergey Gavrikov","sergeygavrikov"],"jobTitle":"Режиссёр и оператор документального кино","url":"https://sergeygavrikov.pro/about","image":"https://sergeygavrikov.pro/assets/portrait.jpg","sameAs":["https://www.instagram.com/director_serega/","https://vk.com/sergegavrikov"]},{"@type":"ProfilePage","@id":"https://sergeygavrikov.pro/about#page","url":"https://sergeygavrikov.pro/about","name":"Сергей Гавриков — биография, награды и портфолио","description":"Сергей Гавриков — режиссёр и оператор. Документальное и экспериментальное кино, награды проекта «Сила культуры», портфолио в PDF и контакты.","inLanguage":"ru","isPartOf":{"@id":"https://sergeygavrikov.pro/#website"},"author":{"@id":"https://sergeygavrikov.pro/#person"},"image":"https://sergeygavrikov.pro/assets/social/about.jpg","mainEntity":{"@id":"https://sergeygavrikov.pro/#person"}}]}</script>
+<link rel="alternate" hreflang="ru" href="https://sergeygavrikov.pro/about">
+<link rel="alternate" hreflang="en" href="https://sergeygavrikov.pro/en/about">
+<link rel="alternate" hreflang="x-default" href="https://sergeygavrikov.pro/about">
 <link rel="canonical" href="https://sergeygavrikov.pro/about">
 <meta name="description" content="Сергей Гавриков — режиссёр и оператор. Документальное и экспериментальное кино, награды проекта «Сила культуры», портфолио в PDF и контакты.">
 <meta property="og:type" content="website">
@@ -51,7 +56,7 @@ html.preparing body{visibility:hidden}
 <title>Сергей Гавриков — биография, награды и портфолио</title>
 <script>try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <style>
-@font-face{font-family:'PT Mono';src:url(assets/PTMono.ttf)}
+@font-face{font-family:'PT Mono';src:url(assets/PTMono.woff2);font-display:swap}
 *{box-sizing:border-box}
 html{--bg:#141414;--panel:#1b1d1e;--ink:#f6f5ee;--line:#444648;--muted:#bcbbb6;--u:min(4vw,60px)}
 html[data-theme=light]{--bg:#eeeee9;--panel:#faf9f5;--ink:#141414;--line:#cccac5;--muted:#595959}
@@ -111,6 +116,7 @@ main[data-grid=about] h1{white-space:nowrap;margin:.35em 0 .58em;font-size:clamp
  main[data-grid=about] aside .journal{order:-1;margin:0}
 }
 </style>
+<link rel="stylesheet" href="assets/language.css">
 </head><body><main data-grid="about">
 <header><a href="./">← На главную</a></header>
 <article>

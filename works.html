@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ru" data-theme="dark"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://mc.yandex.ru 'sha256-gDOOLkCyhCeLULLTrdN1oPuZwm6A+fvylQ+ONmNo7oo=' 'sha256-hxJTousYyo6aWJhnvaavch9fn09pk10kWRjqyRkdIXk=' 'sha256-gvgF24qVYpsk2NqGwO3CExD3bO8zY9jJo3lE34lmaPU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com; connect-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<link rel="preload" href="assets/PTMono.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="assets/language.js"></script>
 <script defer src="assets/analytics.js"></script>
 <script>
 if(location.protocol==='https:' && location.hostname==='sergeygavrikov.pro' && /(?:\.html|^\/index)$/.test(location.pathname)){
@@ -29,6 +31,9 @@ html.preparing body{visibility:hidden}
 <link rel="icon" type="image/png" sizes="64x64" href="assets/social/sg.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/social/touch.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://sergeygavrikov.pro/#website", "url": "https://sergeygavrikov.pro/", "name": "Сергей Гавриков", "alternateName": "Sergey Gavrikov", "inLanguage": "ru", "author": {"@id": "https://sergeygavrikov.pro/#person"}}, {"@type": "Person", "@id": "https://sergeygavrikov.pro/#person", "name": "Сергей Гавриков", "alternateName": ["Гавриков Сергей", "СергейГавриков", "Sergey Gavrikov", "sergeygavrikov"], "jobTitle": "Режиссёр и оператор документального кино", "url": "https://sergeygavrikov.pro/about", "image": "https://sergeygavrikov.pro/assets/portrait.jpg", "sameAs": ["https://www.instagram.com/director_serega/", "https://vk.com/sergegavrikov"]}, {"@type": "CollectionPage", "@id": "https://sergeygavrikov.pro/works#page", "url": "https://sergeygavrikov.pro/works", "name": "Документальные фильмы и сериалы — Сергей Гавриков", "description": "Документальные фильмы и сериалы Сергея Гаврикова. Трейлеры, кадры со съёмок и ссылки на просмотр.", "inLanguage": "ru", "isPartOf": {"@id": "https://sergeygavrikov.pro/#website"}, "author": {"@id": "https://sergeygavrikov.pro/#person"}, "image": "https://sergeygavrikov.pro/assets/social/works.jpg", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://sergeygavrikov.pro/digital-confession"}, {"@type": "ListItem", "position": 2, "url": "https://sergeygavrikov.pro/moya-smena"}, {"@type": "ListItem", "position": 3, "url": "https://sergeygavrikov.pro/sila-kultury"}, {"@type": "ListItem", "position": 4, "url": "https://sergeygavrikov.pro/starye-filmy"}, {"@type": "ListItem", "position": 5, "url": "https://sergeygavrikov.pro/archstoyanie"}, {"@type": "ListItem", "position": 6, "url": "https://sergeygavrikov.pro/tishina"}]}}]}</script>
+<link rel="alternate" hreflang="ru" href="https://sergeygavrikov.pro/works">
+<link rel="alternate" hreflang="en" href="https://sergeygavrikov.pro/en/works">
+<link rel="alternate" hreflang="x-default" href="https://sergeygavrikov.pro/works">
 <link rel="canonical" href="https://sergeygavrikov.pro/works">
 <meta name="description" content="Документальные фильмы и сериалы Сергея Гаврикова. Трейлеры, кадры со съёмок и ссылки на просмотр.">
 <meta property="og:type" content="website">
@@ -50,7 +55,7 @@ html.preparing body{visibility:hidden}
 <title>Документальные фильмы и сериалы — Сергей Гавриков</title>
 <script>try{if(localStorage.getItem('sg-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <style>
-@font-face{font-family:'PT Mono';src:url(assets/PTMono.ttf)}
+@font-face{font-family:'PT Mono';src:url(assets/PTMono.woff2);font-display:swap}
 *{box-sizing:border-box}
 html{--bg:#141414;--panel:#1b1d1e;--ink:#f6f5ee;--line:#444648;--muted:#bcbbb6;--u:min(4vw,60px)}
 html[data-theme=light]{--bg:#eeeee9;--panel:#faf9f5;--ink:#141414;--line:#cccac5;--muted:#595959}
@@ -117,15 +122,16 @@ main[data-grid=works] figure img[src$="silence.webp"]{object-position:center top
 main[data-grid=works] figure .preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;scale:1}
 </style>
 <script defer="" src="assets/previews.js"></script>
+<link rel="stylesheet" href="assets/language.css">
 </head><body><main data-grid="works">
 <header><a href="./">← На главную</a><h1>Работы</h1></header>
 <section aria-label="Фильмы и сериалы">
 <a href="digital-confession"><figure class="full-art paper-art"><img src="assets/fast/confession-wide.webp" alt=""></figure><span class="name">Цифровая исповедь<span aria-hidden="true">↗</span></span><span class="summary">Одиннадцать человек рассказывают о страхах и победах. На экране вместо них — аватары.</span><small>2026 / 22 мин</small></a>
 <a href="moya-smena"><figure><img src="assets/covers/smena.webp" alt=""></figure><span class="name">Моя смена<span aria-hidden="true">↗</span></span><span class="summary">Шесть женщин рассказывают, как решились сменить профессию и чему научились на новой работе.</span><small>2026 / 6 серий</small></a>
-<a href="sila-kultury"><figure><img src="assets/covers/culture.webp" alt=""></figure><span class="name">Сила культуры<span aria-hidden="true">↗</span></span><span class="summary">Как театры, музеи и библиотеки продолжали работать в годы Великой Отечественной войны.</span><small>2025 / 6 серий</small></a>
-<a href="starye-filmy"><figure class="full-art window-art"><img src="assets/covers/films-windows.webp" alt=""></figure><span class="name">Старые фильмы о главном<span aria-hidden="true">↗</span></span><span class="summary">Что советское кино разных десятилетий рассказывает о дружбе, семье и взрослении.</span><small>2026 / 7 серий</small></a>
-<a href="archstoyanie"><figure><img src="assets/covers/arch.webp" alt=""></figure><span class="name">Архстояние<span aria-hidden="true">↗</span></span><span class="summary">Три фильма об архитекторах и их работах для фестиваля «Архстояние».</span><small>2023 / 3 фильма</small></a>
-<a href="tishina"><figure><img src="assets/covers/silence.webp" alt=""></figure><span class="name">Тишина<span aria-hidden="true">↗</span></span><span class="summary">Как звучит пустая комната? Звуковой эксперимент в залах, коридорах и галереях.</span><small>2023 / 5 мин</small></a>
+<a href="sila-kultury"><figure><img loading="lazy" src="assets/covers/culture.webp" alt=""></figure><span class="name">Сила культуры<span aria-hidden="true">↗</span></span><span class="summary">Как театры, музеи и библиотеки продолжали работать в годы Великой Отечественной войны.</span><small>2025 / 6 серий</small></a>
+<a href="starye-filmy"><figure class="full-art window-art"><img loading="lazy" src="assets/covers/films-windows.webp" alt=""></figure><span class="name">Старые фильмы о главном<span aria-hidden="true">↗</span></span><span class="summary">Что советское кино разных десятилетий рассказывает о дружбе, семье и взрослении.</span><small>2026 / 7 серий</small></a>
+<a href="archstoyanie"><figure><img loading="lazy" src="assets/covers/arch.webp" alt=""></figure><span class="name">Архстояние<span aria-hidden="true">↗</span></span><span class="summary">Три фильма об архитекторах и их работах для фестиваля «Архстояние».</span><small>2023 / 3 фильма</small></a>
+<a href="tishina"><figure><img loading="lazy" src="assets/covers/silence.webp" alt=""></figure><span class="name">Тишина<span aria-hidden="true">↗</span></span><span class="summary">Как звучит пустая комната? Звуковой эксперимент в залах, коридорах и галереях.</span><small>2023 / 5 мин</small></a>
 </section>
 </main>
 

@@ -1,0 +1,18 @@
+.languages{display:flex;align-items:center;gap:.45em;white-space:nowrap;flex:none;font:normal clamp(12px,1vw,15px)/1 "PT Mono",monospace;justify-self:end}
+.languages b,.languages a{display:inline-flex;align-items:center;min-height:32px;font:inherit;text-decoration:none;color:inherit}
+.languages b,.languages a:hover{color:#ff643a}
+.languages a:focus-visible{outline:2px solid #ff643a;outline-offset:2px}
+html[data-theme=light] .languages b{color:#be3810}
+@media(max-width:540px){
+ main.phone .tools:has(.languages){gap:3px}
+ main[data-grid=film] header:has(.languages){gap:8px;font-size:clamp(10px,2.7vw,12px)}
+ main[data-grid=film] header:has(.languages) .extra{font-size:inherit;padding-inline:5px}
+ main[data-grid=film] header:has(.languages) a{gap:5px}
+ .languages{gap:4px}
+ main[data-grid=film] header .languages{margin-inline:auto}
+ main[data-grid=film] header:has(.languages) .extra{margin-left:0}
+}
+@media(max-width:380px){
+ main[data-grid=film] header:has(.languages)>a b{font-size:16px}
+ main.compact .tools:has(.languages) button{padding-inline:2px}
+}
